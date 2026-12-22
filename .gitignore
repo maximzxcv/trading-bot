@@ -2,3 +2,24 @@
 __pycache__/
 *.py[cod]
 .env
+
+# Python environment
+.venv/
+venv/
+
+# Freqtrade configuration and runtime data
+user_data/config.json
+user_data/data/
+user_data/backtest_results/
+user_data/logs/
+user_data/*.sqlite*
+user_data/risk/*_state.json
+user_data/strategy_experiments/**/backtest.log
+
+# Python and editor artifacts
+.ipynb_checkpoints/
+.vscode/
+
+# Test and experiment logs
+protection-test.log
+user_data/strategy_experiments/**/backtest.log

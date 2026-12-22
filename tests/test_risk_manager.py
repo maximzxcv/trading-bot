@@ -1,0 +1,61 @@
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+from user_data.risk.risk_manager import RiskManager
+
+
+class TestRiskManager(unittest.TestCase):
+
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        state_file = Path(self.temp_dir.name) / "daily_state.json"
+        self.manager = RiskManager(state_file=str(state_file))
+
+    def tearDown(self):
+        self.temp_dir.cleanup()
+
+    def test_initial_balance(self):
+        now = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
+        self.assertFalse(self.manager.check_daily_limit(1000, now))
+
+    def test_daily_loss_limit_reached(self):
+        now = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
+        self.manager.check_daily_limit(1000, now)
+
+        self.assertTrue(self.manager.check_daily_limit(980, now))
+
+    def test_new_day_resets_baseline(self):
+        day_one = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
+        day_two = datetime(2026, 12, 21, 10, tzinfo=timezone.utc)
+
+        self.manager.check_daily_limit(1000, day_one)
+
+        self.assertFalse(self.manager.check_daily_limit(950, day_two))
+
+    def test_same_balance(self): 
+        now = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
+        self.manager.check_daily_limit(1000, now)
+
+        new_manager = RiskManager(
+            state_file=str(self.manager.state_file)
+        )
+
+        self.assertTrue(new_manager.check_daily_limit(980, now))
+        
+    def test_limit_remains_reached_after_recovery(self):
+        now = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
+
+        self.manager.check_daily_limit(1000, now)
+
+        self.assertTrue(
+            self.manager.check_daily_limit(980, now)
+        )
+
+        self.assertTrue(
+            self.manager.check_daily_limit(1000, now)
+        )
+
+if __name__ == "__main__":
+    unittest.main()
