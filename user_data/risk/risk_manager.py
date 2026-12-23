@@ -12,6 +12,7 @@ class RiskManager:
     def __init__(self, state_file="user_data/risk/daily_state.json"):
         self.state_file = Path(state_file)
         self.state_file.parent.mkdir(parents=True, exist_ok=True)
+        self._last_status_log_time = None
 
     def get_current_day(self, current_time):
         return current_time.astimezone(timezone.utc).date().isoformat()
@@ -38,7 +39,7 @@ class RiskManager:
         today = self.get_current_day(current_time)
         state = self.load_state()
 
-        if state is None or state["date"] != today: # new day
+        if state is None or state["date"] != today:
             state = {
                 "date": today,
                 "start_balance": current_equity,
@@ -50,14 +51,17 @@ class RiskManager:
                 current_equity,
             )
 
-        if state.get("limit_reached", False):
-            return True
-
         start_balance = state["start_balance"]
         daily_pnl = (current_equity - start_balance) / start_balance
 
+        was_limit_reached = state.get("limit_reached", False)
+
         if daily_pnl <= -self.DAILY_LOSS_LIMIT:
             state["limit_reached"] = True
+
+        limit_reached = state["limit_reached"]
+
+        if limit_reached and not was_limit_reached:
             logger.warning(
                 "Daily loss limit reached: date=%s, "
                 "start_balance=%.2f, current_equity=%.2f, "
@@ -69,6 +73,23 @@ class RiskManager:
                 self.DAILY_LOSS_LIMIT * 100,
             )
 
+        should_log = (
+            self._last_status_log_time is None
+            or (current_time - self._last_status_log_time).total_seconds() >= 900
+            or limit_reached != was_limit_reached
+        )
+
+        if should_log:
+            logger.info(
+                "Risk status: date=%s, equity=%.2f, "
+                "daily_pnl=%.2f%%, limit_reached=%s",
+                today,
+                current_equity,
+                daily_pnl * 100,
+                limit_reached,
+            )
+            self._last_status_log_time = current_time
+
         self.save_state(state)
 
-        return state["limit_reached"]
+        return limit_reached
