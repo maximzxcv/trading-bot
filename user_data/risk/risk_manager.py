@@ -5,6 +5,7 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
+# Risk management
 class RiskManager:
     DAILY_LOSS_LIMIT = 0.02
 

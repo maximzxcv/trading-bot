@@ -34,7 +34,7 @@ class TestRiskManager(unittest.TestCase):
 
         self.assertFalse(self.manager.check_daily_limit(950, day_two))
 
-    def test_same_balance(self): 
+    def test_same_balance(self):
         now = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
         self.manager.check_daily_limit(1000, now)
 
@@ -43,7 +43,7 @@ class TestRiskManager(unittest.TestCase):
         )
 
         self.assertTrue(new_manager.check_daily_limit(980, now))
-        
+
     def test_limit_remains_reached_after_recovery(self):
         now = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
 
@@ -56,6 +56,24 @@ class TestRiskManager(unittest.TestCase):
         self.assertTrue(
             self.manager.check_daily_limit(1000, now)
         )
+
+
+    def test_state_restored_after_restart(self):
+        now = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
+
+        self.manager.check_daily_limit(1000.0, now)
+
+        restarted_manager = RiskManager(
+            state_file=str(self.manager.state_file)
+        )
+
+        result = restarted_manager.check_daily_limit(990.0, now)
+
+        state = restarted_manager.load_state()
+
+        self.assertFalse(result)
+        self.assertEqual(state["start_balance"], 1000.0)
+
 
 if __name__ == "__main__":
     unittest.main()

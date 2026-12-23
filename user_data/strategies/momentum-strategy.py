@@ -1,14 +1,15 @@
 from datetime import datetime, time, timezone
-from freqtrade.persistence import Trade
 from pandas import DataFrame
 import talib.abstract as ta
 import logging
 from freqtrade.strategy import IStrategy
 from freqtrade.vendor.qtpylib import indicators as qtpylib
 from user_data.risk.risk_manager import RiskManager
+from user_data.risk.equity_provider import EquityProvider
 
 logger = logging.getLogger(__name__)
 
+# Freqtrade adapter and trading logic
 class MomentumStrategy(IStrategy):
     INTERFACE_VERSION = 3
 
@@ -76,7 +77,7 @@ class MomentumStrategy(IStrategy):
         ] = 1
 
         return dataframe
-    
+
     @property
     def protections(self):
         return [
@@ -101,10 +102,18 @@ class MomentumStrategy(IStrategy):
         )
 
         self.daily_loss_limit_reached = False
-        
+        self.equity_provider = EquityProvider(
+            wallets=self.wallets,
+            data_provider=self.dp,
+            timeframe=self.timeframe,
+        )
+
     def bot_loop_start(self, current_time: datetime, **kwargs) -> None:
         try:
-            current_equity = self.get_current_equity(current_time)
+            current_equity = self.equity_provider.get_current_equity(
+                stake_currency=self.config["stake_currency"],
+                current_time=current_time,
+            )
 
             self.daily_loss_limit_reached = (
                 self.risk_manager.check_daily_limit(
@@ -144,42 +153,3 @@ class MomentumStrategy(IStrategy):
 
         return True
         #return not self.daily_loss_limit_reached
-    
-    def get_current_equity(self, current_time: datetime) -> float:
-        stake_currency = self.config["stake_currency"]
-
-        # Free funds in the stake currency
-        equity = self.wallets.get_free(stake_currency)
-
-        # Add the current liquidation value of open positions
-        for trade in Trade.get_open_trades():
-            dataframe, _ = self.dp.get_analyzed_dataframe(
-                trade.pair,
-                self.timeframe
-            )
-
-            if dataframe.empty:
-                raise RuntimeError(
-                    f"No market data available for {trade.pair}"
-                )
-
-            # Do not use candles from the future
-            available_candles = dataframe[
-                dataframe["date"] <= current_time
-            ]
-
-            if available_candles.empty:
-                raise RuntimeError(
-                    f"No candle available for {trade.pair} "
-                    f"at {current_time}"
-                )
-
-            current_rate = float(
-                available_candles.iloc[-1]["close"]
-            )
-
-            equity += trade.calc_close_trade_value(
-                rate=current_rate
-            )
-
-        return equity
