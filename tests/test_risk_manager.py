@@ -89,6 +89,25 @@ class TestRiskManager(unittest.TestCase):
         )
 
         self.assertTrue(limit_reached)
+        
+        
+    def test_limit_remains_reached_after_restart(self):
+        now = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
+
+        self.manager.check_daily_limit(1000.0, now)
+        self.manager.check_daily_limit(980.0, now)
+
+        restarted_manager = RiskManager(
+            state_file=str(self.manager.state_file)
+        )
+
+        result = restarted_manager.check_daily_limit(995.0, now)
+
+        state = restarted_manager.load_state()
+
+        self.assertTrue(result)
+        self.assertTrue(state["limit_reached"])
+        self.assertEqual(state["start_balance"], 1000.0)
     
 if __name__ == "__main__":
     unittest.main()
