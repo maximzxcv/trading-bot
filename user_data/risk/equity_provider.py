@@ -15,9 +15,10 @@ class EquityProvider:
         stake_currency: str,
         current_time: datetime,
     ) -> float:
-        # Total balance includes free and reserved stake.
-        equity = self.wallets.get_total(stake_currency)
+        # Free and reserved balance in the stake currency.
+        equity = float(self.wallets.get_total(stake_currency))
 
+        # Add the current liquidation value of every open position.
         for trade in Trade.get_open_trades():
             dataframe, _ = self.data_provider.get_analyzed_dataframe(
                 trade.pair,
@@ -43,9 +44,10 @@ class EquityProvider:
                 available_candles.iloc[-1]["close"]
             )
 
-            # Add unrealized PnL only, not the full position value.
-            equity += trade.calculate_profit(
+            position_value = trade.calc_close_trade_value(
                 rate=current_rate
-            ).profit_abs
+            )
+
+            equity += float(position_value)
 
         return equity

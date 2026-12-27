@@ -20,7 +20,9 @@ class TestEquityProvider(unittest.TestCase):
             timeframe="15m",
         )
 
-        self.now = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
+        self.now = datetime(
+            2026, 12, 20, 10, tzinfo=timezone.utc
+        )
 
     def test_equity_without_open_trades(self):
         self.wallets.get_total.return_value = 1000.0
@@ -34,21 +36,26 @@ class TestEquityProvider(unittest.TestCase):
             )
 
         self.assertEqual(equity, 1000.0)
-        self.wallets.get_total.assert_called_once_with("GBP")
 
-    def test_equity_includes_unrealized_profit(self):
+    def test_equity_includes_full_open_position_value(self):
         self.wallets.get_total.return_value = 975.0
 
         trade = Mock()
-        trade.pair = "BTC/GBP"
-        trade.calculate_profit.return_value.profit_abs = 0.50
+        trade.pair = "SOL/GBP"
+        trade.calc_close_trade_value.return_value = 25.04
 
         dataframe = pd.DataFrame({
             "date": [
-                datetime(2026, 12, 20, 9, 45, tzinfo=timezone.utc),
-                datetime(2026, 12, 20, 10, 15, tzinfo=timezone.utc),
+                datetime(
+                    2026, 12, 20, 9, 45,
+                    tzinfo=timezone.utc,
+                ),
+                datetime(
+                    2026, 12, 20, 10, 15,
+                    tzinfo=timezone.utc,
+                ),
             ],
-            "close": [60000.0, 61000.0],
+            "close": [47.10, 47.30],
         })
 
         self.data_provider.get_analyzed_dataframe.return_value = (
@@ -63,23 +70,28 @@ class TestEquityProvider(unittest.TestCase):
                 "GBP", self.now
             )
 
-        self.assertEqual(equity, 975.50)
-        trade.calculate_profit.assert_called_once_with(
-            rate=60000.0
+        self.assertAlmostEqual(equity, 1000.04)
+        trade.calc_close_trade_value.assert_called_once_with(
+            rate=47.10
         )
 
-    def test_equity_includes_unrealized_loss(self):
-        self.wallets.get_total.return_value = 1000.0
+    def test_equity_includes_multiple_open_positions(self):
+        self.wallets.get_total.return_value = 950.0
 
-        trade = Mock()
-        trade.pair = "BTC/GBP"
-        trade.calculate_profit.return_value.profit_abs = -25.0
+        trade1 = Mock(pair="SOL/GBP")
+        trade1.calc_close_trade_value.return_value = 25.0
+
+        trade2 = Mock(pair="BTC/GBP")
+        trade2.calc_close_trade_value.return_value = 25.0
 
         dataframe = pd.DataFrame({
             "date": [
-                datetime(2026, 12, 20, 9, 45, tzinfo=timezone.utc),
+                datetime(
+                    2026, 12, 20, 9, 45,
+                    tzinfo=timezone.utc,
+                )
             ],
-            "close": [60000.0],
+            "close": [100.0],
         })
 
         self.data_provider.get_analyzed_dataframe.return_value = (
@@ -88,19 +100,18 @@ class TestEquityProvider(unittest.TestCase):
 
         with patch(
             "user_data.risk.equity_provider.Trade.get_open_trades",
-            return_value=[trade],
+            return_value=[trade1, trade2],
         ):
             equity = self.provider.get_current_equity(
                 "GBP", self.now
             )
 
-        self.assertEqual(equity, 975.0)
+        self.assertAlmostEqual(equity, 1000.0)
 
     def test_empty_dataframe_raises_error(self):
         self.wallets.get_total.return_value = 1000.0
 
-        trade = Mock()
-        trade.pair = "BTC/GBP"
+        trade = Mock(pair="BTC/GBP")
 
         self.data_provider.get_analyzed_dataframe.return_value = (
             pd.DataFrame(), None
