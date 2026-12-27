@@ -75,5 +75,20 @@ class TestRiskManager(unittest.TestCase):
         self.assertEqual(state["start_balance"], 1000.0)
 
 
+    def test_daily_loss_limit_at_exact_threshold(self):
+        current_time = datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc)
+
+        self.manager.check_daily_limit(
+            current_equity=1000.0,
+            current_time=current_time,
+        )
+
+        limit_reached = self.manager.check_daily_limit(
+            current_equity=980.0,
+            current_time=current_time,
+        )
+
+        self.assertTrue(limit_reached)
+    
 if __name__ == "__main__":
     unittest.main()
