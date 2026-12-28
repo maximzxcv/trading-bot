@@ -1,4 +1,5 @@
 
+import math
 from datetime import datetime
 
 from freqtrade.persistence import Trade
@@ -15,10 +16,13 @@ class EquityProvider:
         stake_currency: str,
         current_time: datetime,
     ) -> float:
-        # Free and reserved balance in the stake currency.
         equity = float(self.wallets.get_total(stake_currency))
 
-        # Add the current liquidation value of every open position.
+        if not math.isfinite(equity) or equity < 0:
+            raise ValueError(
+                f"Invalid wallet equity: {equity}"
+            )
+
         for trade in Trade.get_open_trades():
             dataframe, _ = self.data_provider.get_analyzed_dataframe(
                 trade.pair,
@@ -28,6 +32,13 @@ class EquityProvider:
             if dataframe.empty:
                 raise RuntimeError(
                     f"No market data available for {trade.pair}"
+                )
+
+            required_columns = {"date", "close"}
+            if not required_columns.issubset(dataframe.columns):
+                raise RuntimeError(
+                    f"Market data for {trade.pair} "
+                    "is missing date or close columns"
                 )
 
             available_candles = dataframe[
@@ -40,14 +51,37 @@ class EquityProvider:
                     f"at {current_time}"
                 )
 
-            current_rate = float(
-                available_candles.iloc[-1]["close"]
+            latest_candle = available_candles.sort_values(
+                "date"
+            ).iloc[-1]
+
+            current_rate = float(latest_candle["close"])
+
+            if not math.isfinite(current_rate) or current_rate <= 0:
+                raise ValueError(
+                    f"Invalid market rate for {trade.pair}: "
+                    f"{current_rate}"
+                )
+
+            position_value = float(
+                trade.calc_close_trade_value(rate=current_rate)
             )
 
-            position_value = trade.calc_close_trade_value(
-                rate=current_rate
-            )
+            if (
+                not math.isfinite(position_value)
+                or position_value < 0
+            ):
+                raise ValueError(
+                    f"Invalid position value for {trade.pair}: "
+                    f"{position_value}"
+                )
 
-            equity += float(position_value)
+            equity += position_value
+
+        if not math.isfinite(equity) or equity <= 0:
+            raise ValueError(
+                f"Calculated equity must be positive and finite: "
+                f"{equity}"
+            )
 
         return equity

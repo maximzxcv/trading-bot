@@ -27,6 +27,7 @@ class TestMomentumStrategy(unittest.TestCase):
 
     def setUp(self):
         self.strategy = MomentumStrategy.__new__(MomentumStrategy)
+        self.strategy.risk_status = "NORMAL"
         self.current_time = datetime(
             2026, 12, 23, 10, tzinfo=timezone.utc
         )
@@ -87,6 +88,44 @@ class TestMomentumStrategy(unittest.TestCase):
         )
 
         self.assertFalse(result)
+
+
+    def test_entry_unblocked_after_temporary_equity_failure(self):
+        self.strategy.daily_loss_limit_reached = False
+        self.strategy.config = {"stake_currency": "GBP"}
+
+        self.strategy.equity_provider = Mock()
+        self.strategy.risk_manager = Mock()
+
+        self.strategy.equity_provider.get_current_equity.side_effect = [
+            RuntimeError("Temporary market data unavailable"),
+            1000.0,
+        ]
+
+        self.strategy.risk_manager.check_daily_limit.return_value = False
+
+        # First check fails: entries must be blocked.
+        self.strategy.bot_loop_start(current_time=self.current_time)
+        self.assertTrue(self.strategy.daily_loss_limit_reached)
+
+        # Second check succeeds: entries can be allowed again.
+        self.strategy.bot_loop_start(current_time=self.current_time)
+        self.assertFalse(self.strategy.daily_loss_limit_reached)
+
+    def test_entry_remains_blocked_when_risk_manager_limit_reached(self):
+        self.strategy.daily_loss_limit_reached = False
+        self.strategy.config = {"stake_currency": "GBP"}
+
+        self.strategy.equity_provider = Mock()
+        self.strategy.risk_manager = Mock()
+
+        self.strategy.equity_provider.get_current_equity.return_value = 970.0
+        self.strategy.risk_manager.check_daily_limit.return_value = True
+
+        self.strategy.bot_loop_start(current_time=self.current_time)
+
+        self.assertTrue(self.strategy.daily_loss_limit_reached)
+
 
 if __name__ == "__main__":
     unittest.main()

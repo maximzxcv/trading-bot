@@ -127,5 +127,87 @@ class TestEquityProvider(unittest.TestCase):
                 )
 
 
+    def test_future_candle_is_not_used(self):
+        self.wallets.get_total.return_value = 975.0
+
+        trade = Mock(pair="SOL/GBP")
+        trade.calc_close_trade_value.return_value = 25.0
+
+        dataframe = pd.DataFrame({
+            "date": [
+                datetime(2026, 12, 20, 9, 45, tzinfo=timezone.utc),
+                datetime(2026, 12, 20, 10, 15, tzinfo=timezone.utc),
+            ],
+            "close": [47.10, 99.0],
+        })
+
+        self.data_provider.get_analyzed_dataframe.return_value = (
+            dataframe, None
+        )
+
+        with patch(
+            "user_data.risk.equity_provider.Trade.get_open_trades",
+            return_value=[trade],
+        ):
+            result = self.provider.get_current_equity("GBP", self.now)
+
+        self.assertAlmostEqual(result, 1000.0)
+        trade.calc_close_trade_value.assert_called_once_with(rate=47.10)
+
+    def test_invalid_market_rate_raises_error(self):
+        self.wallets.get_total.return_value = 975.0
+
+        trade = Mock(pair="SOL/GBP")
+        dataframe = pd.DataFrame({
+            "date": [
+                datetime(2026, 12, 20, 9, 45, tzinfo=timezone.utc)
+            ],
+            "close": [float("nan")],
+        })
+
+        self.data_provider.get_analyzed_dataframe.return_value = (
+            dataframe, None
+        )
+
+        with patch(
+            "user_data.risk.equity_provider.Trade.get_open_trades",
+            return_value=[trade],
+        ):
+            with self.assertRaises(ValueError):
+                self.provider.get_current_equity("GBP", self.now)
+
+    def test_invalid_wallet_equity_raises_error(self):
+        self.wallets.get_total.return_value = float("nan")
+
+        with patch(
+            "user_data.risk.equity_provider.Trade.get_open_trades",
+            return_value=[],
+        ):
+            with self.assertRaises(ValueError):
+                self.provider.get_current_equity("GBP", self.now)
+
+    def test_missing_candle_at_current_time_raises_error(self):
+        self.wallets.get_total.return_value = 975.0
+
+        trade = Mock(pair="SOL/GBP")
+        dataframe = pd.DataFrame({
+            "date": [
+                datetime(2026, 12, 20, 10, 15, tzinfo=timezone.utc)
+            ],
+            "close": [47.10],
+        })
+
+        self.data_provider.get_analyzed_dataframe.return_value = (
+            dataframe, None
+        )
+
+        with patch(
+            "user_data.risk.equity_provider.Trade.get_open_trades",
+            return_value=[trade],
+        ):
+            with self.assertRaises(RuntimeError):
+                self.provider.get_current_equity("GBP", self.now)
+
+
 if __name__ == "__main__":
     unittest.main()

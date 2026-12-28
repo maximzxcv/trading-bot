@@ -1,0 +1,557 @@
+========== BACKTEST 20251214-20260430 ==========
+2026-12-28 07:33:59,521 - freqtrade - INFO - freqtrade 2026.11
+2026-12-28 07:34:01,360 - numexpr.utils - INFO - NumExpr defaulting to 4 threads.
+2026-12-28 07:34:09,397 - freqtrade.configuration.load_config - INFO - Using config: user_data/config.json ...
+2026-12-28 07:34:09,401 - freqtrade.loggers - INFO - Enabling colorized output.
+2026-12-28 07:34:09,401 - freqtrade.loggers - INFO - Logfile configured
+2026-12-28 07:34:09,402 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-12-28 07:34:09,402 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 2 ...
+2026-12-28 07:34:09,403 - freqtrade.configuration.configuration - INFO - Parameter --fee detected, setting fee to: 0.004 ...
+2026-12-28 07:34:09,403 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20251214-20260430 ...
+2026-12-28 07:34:09,467 - freqtrade.configuration.configuration - INFO - Using user-data directory: /freqtrade/user_data ...
+2026-12-28 07:34:09,469 - freqtrade.configuration.configuration - INFO - Using data directory: /freqtrade/user_data/data/kraken ...
+2026-12-28 07:34:09,470 - freqtrade.configuration.configuration - INFO - Parameter --cache=day detected ...
+2026-12-28 07:34:09,470 - freqtrade.configuration.configuration - INFO - Filter trades by timerange: 20251214-20260430
+2026-12-28 07:34:09,473 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-12-28 07:34:09,480 - freqtrade.exchange.check_exchange - INFO - Exchange "kraken" is officially supported by the Freqtrade development team.
+2026-12-28 07:34:09,481 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-12-28 07:34:09,481 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-12-28 07:34:09,485 - freqtrade.commands.optimize_commands - INFO - Starting freqtrade in Backtesting mode
+2026-12-28 07:34:09,486 - freqtrade.exchange.exchange - INFO - Instance is running with dry_run enabled
+2026-12-28 07:34:09,486 - freqtrade.exchange.exchange - INFO - Using CCXT 4.5.94
+2026-12-28 07:34:09,491 - freqtrade.exchange.exchange - INFO - Using Exchange "Kraken"
+2026-12-28 07:34:10,834 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange class 'Kraken' ...
+/freqtrade/user_data/strategies/momentum-strategy.py:6: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  from freqtrade.vendor.qtpylib import indicators as qtpylib
+2026-12-28 07:34:10,936 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy MomentumStrategy from '/freqtrade/user_data/strategies/momentum-strategy.py'...
+2026-12-28 07:34:10,937 - freqtrade.strategy.hyper - INFO - Found no parameter file.
+2026-12-28 07:34:10,938 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
+2026-12-28 07:34:10,938 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: GBP.
+2026-12-28 07:34:10,939 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 25.
+2026-12-28 07:34:10,939 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-12-28 07:34:10,939 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 2.
+2026-12-28 07:34:10,940 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 0.06, '60': 0.04, '180': 0.02, '360': 0.01}
+2026-12-28 07:34:10,940 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 15m
+2026-12-28 07:34:10,940 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.03
+2026-12-28 07:34:10,941 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-12-28 07:34:10,941 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.0
+2026-12-28 07:34:10,942 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-12-28 07:34:10,942 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: False
+2026-12-28 07:34:10,942 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-12-28 07:34:10,943 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'limit', 'exit': 'limit', 'stoploss': 'limit', 'stoploss_on_exchange': False, 
+'stoploss_on_exchange_interval': 60}
+2026-12-28 07:34:10,943 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-12-28 07:34:10,944 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: GBP
+2026-12-28 07:34:10,944 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 25
+2026-12-28 07:34:10,944 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 50
+2026-12-28 07:34:10,945 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-12-28 07:34:10,945 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: False
+2026-12-28 07:34:10,945 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: False
+2026-12-28 07:34:10,946 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: False
+2026-12-28 07:34:10,946 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-12-28 07:34:10,947 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-12-28 07:34:10,947 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-12-28 07:34:10,947 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False
+2026-12-28 07:34:10,948 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
+2026-12-28 07:34:10,948 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 2
+2026-12-28 07:34:10,948 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-12-28 07:34:11,066 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/freqtrade/freqtrade/plugins/pairlist/StaticPairList.py'...
+2026-12-28 07:34:11,070 - freqtrade.optimize.backtesting - INFO - Using fee 0.4000% from config.
+2026-12-28 07:34:11,222 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/GBP, spot, 15m, data starts at 2025-12-14 00:00:00
+2026-12-28 07:34:11,253 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/GBP, spot, 15m, data starts at 2025-12-14 00:00:00
+2026-12-28 07:34:11,282 - freqtrade.data.history.datahandlers.idatahandler - WARNING - SOL/GBP, spot, 15m, data starts at 2025-12-14 00:00:00
+2026-12-28 07:34:11,313 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/GBP, spot, 15m, data starts at 2025-12-14 00:00:00
+2026-12-28 07:34:11,342 - freqtrade.data.history.datahandlers.idatahandler - WARNING - LINK/GBP, spot, 15m, data starts at 2025-12-14 00:00:00
+2026-12-28 07:34:11,359 - freqtrade.data.converter.converter - INFO - Missing data fillup for LINK/GBP, 15m: before: 8211 - after: 13153 - 60.19%
+2026-12-28 07:34:11,362 - freqtrade.optimize.backtesting - INFO - Loading data from 2025-12-14 00:00:00 up to 2026-04-30 00:00:00 (137 days).
+2026-12-28 07:34:11,362 - freqtrade.configuration.timerange - WARNING - Moving start-date by 50 candles to account for startup time.
+2026-12-28 07:34:12,003 - freqtrade.optimize.backtesting - INFO - Dataload complete. Calculating indicators
+2026-12-28 07:34:12,035 - freqtrade.optimize.backtesting - INFO - Running backtesting for Strategy MomentumStrategy
+2026-12-28 07:34:12,036 - momentum-strategy - INFO - Custom daily risk manager disabled in backtest mode.
+2026-12-28 07:34:12,066 - freqtrade.optimize.backtesting - INFO - Backtesting with data from 2025-12-14 12:30:00 up to 2026-04-30 00:00:00 (136 days).
+backtest ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4         100% • 0:00:01 • 0:00:00
+backtest ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13102/13102 100% • 0:00:02 • 0:00:00
+2026-12-28 07:34:14,294 - freqtrade.misc - INFO - dumping json to "/freqtrade/user_data/backtest_results/backtest-result-2026-12-28_07-34-14.meta.json"
+Result for strategy MomentumStrategy
+                                              BACKTESTING REPORT                                              
+┏━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃     Pair ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ LINK/GBP │     11 │         0.24 │          0.654 │         0.07 │ 1 day, 7:31:00 │    9     0     2  81.8 │
+│  ETH/GBP │     28 │        -0.39 │         -2.712 │        -0.27 │ 1 day, 0:56:00 │   19     0     9  67.9 │
+│  BTC/GBP │     19 │        -0.98 │         -4.660 │        -0.47 │ 1 day, 6:39:00 │   11     0     8  57.9 │
+│  XRP/GBP │     17 │         -1.4 │         -5.985 │         -0.6 │ 1 day, 2:55:00 │    8     0     9  47.1 │
+│  SOL/GBP │     23 │        -1.44 │         -8.333 │        -0.83 │       22:14:00 │   11     0    12  47.8 │
+│    TOTAL │     98 │        -0.86 │        -21.037 │         -2.1 │ 1 day, 2:29:00 │   58     0    40  59.2 │
+└──────────┴────────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┘
+                                         LEFT OPEN TRADES REPORT                                         
+┏━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Pair ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃ Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ TOTAL │      0 │          0.0 │          0.000 │          0.0 │         0:00 │    0     0     0     0 │
+└───────┴────────┴──────────────┴────────────────┴──────────────┴──────────────┴────────────────────────┘
+                                                       ENTER TAG STATS                                                       
+┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃              Enter Tag ┃ Entries ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ ema_cross_rsi_momentum │      98 │        -0.86 │        -21.037 │         -2.1 │ 1 day, 2:29:00 │   58     0    40  59.2 │
+│                  TOTAL │      98 │        -0.86 │        -21.037 │         -2.1 │ 1 day, 2:29:00 │   58     0    40  59.2 │
+└────────────────────────┴─────────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┘
+                                               EXIT REASON STATS                                                
+┏━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Exit Reason ┃ Exits ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│         roi │    58 │         1.16 │         16.817 │         1.68 │ 1 day, 0:03:00 │   58     0     0   100 │
+│   stop_loss │    40 │        -3.77 │        -37.854 │        -3.79 │ 1 day, 6:02:00 │    0     0    40     0 │
+│       TOTAL │    98 │        -0.86 │        -21.037 │         -2.1 │ 1 day, 2:29:00 │   58     0    40  59.2 │
+└─────────────┴───────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┘
+                                                             MIXED TAG STATS                                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃              Enter Tag ┃ Exit Reason ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ ema_cross_rsi_momentum │         roi │     58 │         1.16 │         16.817 │         1.68 │ 1 day, 0:03:00 │   58     0     0   100 │
+│ ema_cross_rsi_momentum │   stop_loss │     40 │        -3.77 │        -37.854 │        -3.79 │ 1 day, 6:02:00 │    0     0    40     0 │
+│                  TOTAL │             │     98 │        -0.86 │        -21.037 │         -2.1 │ 1 day, 2:29:00 │   58     0    40  59.2 │
+└────────────────────────┴─────────────┴────────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┘
+                                   SUMMARY METRICS                                    
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                                 ┃ Value                                     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Backtesting from                       │ 2025-12-14 12:30:00                       │
+│ Backtesting to                         │ 2026-04-30 00:00:00                       │
+│ Trading Mode                           │ Spot                                      │
+│ Max open trades                        │ 2                                         │
+│                                        │                                           │
+│ Total/Daily Avg Trades                 │ 98 / 0.72                                 │
+│ Starting balance                       │ 1000 GBP                                  │
+│ Final balance                          │ 978.963 GBP                               │
+│ Absolute profit                        │ -21.037 GBP                               │
+│ Total profit %                         │ -2.10%                                    │
+│ CAGR %                                 │ -5.55%                                    │
+│ Sharpe (closed trades)                 │ -4.81                                     │
+│ Sortino (closed trades)                │ -2939.79                                  │
+│ Calmar (closed trades)                 │ -12.22                                    │
+│ SQN                                    │ -3.44                                     │
+│ Mean profit p-value                    │ 0.0008578                                 │
+│ Profit factor                          │ 0.44                                      │
+│ Expectancy (Ratio)                     │ -0.21 (-0.23)                             │
+│ Avg. daily profit                      │ -0.155 GBP                                │
+│ Avg. stake amount                      │ 25 GBP                                    │
+│ Market change                          │ -29.59%                                   │
+│ Total trade volume                     │ 4918.142 GBP                              │
+│                                        │                                           │
+│ Best Pair                              │ LINK/GBP 0.07%                            │
+│ Worst Pair                             │ SOL/GBP -0.83%                            │
+│ Best trade                             │ ETH/GBP 4.00%                             │
+│ Worst trade                            │ XRP/GBP -3.77%                            │
+│ Best day                               │ 1.256 GBP                                 │
+│ Worst day                              │ -1.894 GBP                                │
+│ Days win/draw/lose                     │ 36 / 69 / 31                              │
+│ Min/Max/Avg. Duration Winners          │ 0d 02:00 / 4d 16:45 / 1d 00:03            │
+│ Min/Max/Avg. Duration Losers           │ 0d 05:45 / 5d 11:30 / 1d 06:02            │
+│ Max Consecutive Wins / Loss            │ 15 / 5                                    │
+│ Rejected Entry signals                 │ 46                                        │
+│ Entry/Exit Timeouts                    │ 0 / 0                                     │
+│                                        │                                           │
+│ Min/Max balance (closed trades)        │ 975.824 GBP / 999.763 GBP                 │
+│ Max % of account underwater            │ 2.42%                                     │
+│ Absolute drawdown                      │ 24.176 GBP (2.42%)                        │
+│ Drawdown duration                      │ 104 days 07:45:00                         │
+│ Profit at drawdown start               │ 0 GBP                                     │
+│ Profit at drawdown end                 │ -24.176 GBP                               │
+│ Drawdown start                         │ 2025-12-15 14:45:00                       │
+│ Drawdown end                           │ 2026-03-29 22:30:00                       │
+│                                        │                                           │
+│ Wallet based Metrics                   │                                           │
+│ Min/Max balance (wallet balance)       │ 975.565 GBP / 1000.111 GBP                │
+│ Min/Max balance dates (wallet balance) │ 2026-03-29 22:45:00 / 2025-12-15 05:15:00 │
+│ Max % of account underwater (balance)  │ 2.45%                                     │
+│ Absolute drawdown (wallet balance)     │ 24.546 GBP (2.45%)                        │
+│ Drawdown duration                      │ 104 days 17:30:00                         │
+│ Profit at drawdown start               │ 0.111 GBP                                 │
+│ Profit at drawdown end                 │ -24.435 GBP                               │
+│ Drawdown start                         │ 2025-12-15 05:15:00                       │
+│ Drawdown end                           │ 2026-03-29 22:45:00                       │
+│ Sharpe (daily wallet balance)          │ -4.44                                     │
+│ Sortino (daily wallet balance)         │ -4.69                                     │
+│ Calmar (daily wallet balance)          │ -12.04                                    │
+└────────────────────────────────────────┴───────────────────────────────────────────┘
+
+Backtested 2025-12-14 12:30:00 -> 2026-04-30 00:00:00 | Max open trades : 2
+                                                             STRATEGY SUMMARY                                                             
+┏━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃         Strategy ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃          Drawdown ┃
+┡━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ MomentumStrategy │     98 │        -0.86 │        -21.037 │         -2.1 │ 1 day, 2:29:00 │   58     0    40  59.2 │ 24.176 GBP  2.42% │
+└──────────────────┴────────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┴───────────────────┘
+EXIT_CODE=0
+========== BACKTEST 20260501-20260831 ==========
+2026-12-28 07:34:16,157 - freqtrade - INFO - freqtrade 2026.11
+2026-12-28 07:34:16,599 - numexpr.utils - INFO - NumExpr defaulting to 4 threads.
+2026-12-28 07:34:19,759 - freqtrade.configuration.load_config - INFO - Using config: user_data/config.json ...
+2026-12-28 07:34:19,762 - freqtrade.loggers - INFO - Enabling colorized output.
+2026-12-28 07:34:19,763 - freqtrade.loggers - INFO - Logfile configured
+2026-12-28 07:34:19,763 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-12-28 07:34:19,764 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 2 ...
+2026-12-28 07:34:19,764 - freqtrade.configuration.configuration - INFO - Parameter --fee detected, setting fee to: 0.004 ...
+2026-12-28 07:34:19,765 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20260501-20260831 ...
+2026-12-28 07:34:19,797 - freqtrade.configuration.configuration - INFO - Using user-data directory: /freqtrade/user_data ...
+2026-12-28 07:34:19,798 - freqtrade.configuration.configuration - INFO - Using data directory: /freqtrade/user_data/data/kraken ...
+2026-12-28 07:34:19,798 - freqtrade.configuration.configuration - INFO - Parameter --cache=day detected ...
+2026-12-28 07:34:19,799 - freqtrade.configuration.configuration - INFO - Filter trades by timerange: 20260501-20260831
+2026-12-28 07:34:19,800 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-12-28 07:34:19,804 - freqtrade.exchange.check_exchange - INFO - Exchange "kraken" is officially supported by the Freqtrade development team.
+2026-12-28 07:34:19,805 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-12-28 07:34:19,806 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-12-28 07:34:19,808 - freqtrade.commands.optimize_commands - INFO - Starting freqtrade in Backtesting mode
+2026-12-28 07:34:19,809 - freqtrade.exchange.exchange - INFO - Instance is running with dry_run enabled
+2026-12-28 07:34:19,810 - freqtrade.exchange.exchange - INFO - Using CCXT 4.5.94
+2026-12-28 07:34:19,814 - freqtrade.exchange.exchange - INFO - Using Exchange "Kraken"
+2026-12-28 07:34:21,162 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange class 'Kraken' ...
+/freqtrade/user_data/strategies/momentum-strategy.py:6: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  from freqtrade.vendor.qtpylib import indicators as qtpylib
+2026-12-28 07:34:21,284 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy MomentumStrategy from '/freqtrade/user_data/strategies/momentum-strategy.py'...
+2026-12-28 07:34:21,285 - freqtrade.strategy.hyper - INFO - Found no parameter file.
+2026-12-28 07:34:21,286 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
+2026-12-28 07:34:21,287 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: GBP.
+2026-12-28 07:34:21,287 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 25.
+2026-12-28 07:34:21,287 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-12-28 07:34:21,288 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 2.
+2026-12-28 07:34:21,288 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 0.06, '60': 0.04, '180': 0.02, '360': 0.01}
+2026-12-28 07:34:21,288 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 15m
+2026-12-28 07:34:21,289 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.03
+2026-12-28 07:34:21,289 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-12-28 07:34:21,289 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.0
+2026-12-28 07:34:21,290 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-12-28 07:34:21,290 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: False
+2026-12-28 07:34:21,291 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-12-28 07:34:21,291 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'limit', 'exit': 'limit', 'stoploss': 'limit', 'stoploss_on_exchange': False, 
+'stoploss_on_exchange_interval': 60}
+2026-12-28 07:34:21,292 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-12-28 07:34:21,292 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: GBP
+2026-12-28 07:34:21,293 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 25
+2026-12-28 07:34:21,293 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 50
+2026-12-28 07:34:21,294 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-12-28 07:34:21,294 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: False
+2026-12-28 07:34:21,294 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: False
+2026-12-28 07:34:21,295 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: False
+2026-12-28 07:34:21,295 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-12-28 07:34:21,296 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-12-28 07:34:21,296 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-12-28 07:34:21,296 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False
+2026-12-28 07:34:21,297 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
+2026-12-28 07:34:21,297 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 2
+2026-12-28 07:34:21,298 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-12-28 07:34:21,303 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/freqtrade/freqtrade/plugins/pairlist/StaticPairList.py'...
+2026-12-28 07:34:21,308 - freqtrade.optimize.backtesting - INFO - Using fee 0.4000% from config.
+2026-12-28 07:34:21,666 - freqtrade.data.converter.converter - INFO - Missing data fillup for LINK/GBP, 15m: before: 6737 - after: 11763 - 74.60%
+2026-12-28 07:34:21,670 - freqtrade.optimize.backtesting - INFO - Loading data from 2026-04-30 11:30:00 up to 2026-08-31 00:00:00 (122 days).
+2026-12-28 07:34:22,362 - freqtrade.optimize.backtesting - INFO - Dataload complete. Calculating indicators
+2026-12-28 07:34:22,364 - freqtrade.optimize.backtesting - INFO - Running backtesting for Strategy MomentumStrategy
+2026-12-28 07:34:22,365 - momentum-strategy - INFO - Custom daily risk manager disabled in backtest mode.
+2026-12-28 07:34:22,400 - freqtrade.optimize.backtesting - INFO - Backtesting with data from 2026-05-01 00:00:00 up to 2026-08-31 00:00:00 (122 days).
+backtest ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4         100% • 0:00:01 • 0:00:00
+backtest ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11712/11712 100% • 0:00:02 • 0:00:00
+2026-12-28 07:34:24,987 - freqtrade.misc - INFO - dumping json to "/freqtrade/user_data/backtest_results/backtest-result-2026-12-28_07-34-24.meta.json"
+Result for strategy MomentumStrategy
+                                              BACKTESTING REPORT                                               
+┏━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃     Pair ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃    Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ LINK/GBP │      7 │        -1.22 │         -2.149 │        -0.21 │ 1 day, 16:47:00 │    4     0     3  57.1 │
+│  XRP/GBP │     16 │        -0.79 │         -3.163 │        -0.32 │        21:50:00 │   10     0     6  62.5 │
+│  BTC/GBP │     20 │        -1.14 │         -5.747 │        -0.57 │ 1 day, 16:52:00 │   11     0     9  55.0 │
+│  ETH/GBP │     24 │         -1.1 │         -6.651 │        -0.67 │        23:39:00 │   13     0    11  54.2 │
+│  SOL/GBP │     23 │        -1.28 │         -7.383 │        -0.74 │  1 day, 9:53:00 │   12     0    11  52.2 │
+│    TOTAL │     90 │        -1.11 │        -25.092 │        -2.51 │  1 day, 7:06:00 │   50     0    40  55.6 │
+└──────────┴────────┴──────────────┴────────────────┴──────────────┴─────────────────┴────────────────────────┘
+                                         LEFT OPEN TRADES REPORT                                         
+┏━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Pair ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃ Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ TOTAL │      0 │          0.0 │          0.000 │          0.0 │         0:00 │    0     0     0     0 │
+└───────┴────────┴──────────────┴────────────────┴──────────────┴──────────────┴────────────────────────┘
+                                                       ENTER TAG STATS                                                       
+┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃              Enter Tag ┃ Entries ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ ema_cross_rsi_momentum │      90 │        -1.11 │        -25.092 │        -2.51 │ 1 day, 7:06:00 │   50     0    40  55.6 │
+│                  TOTAL │      90 │        -1.11 │        -25.092 │        -2.51 │ 1 day, 7:06:00 │   50     0    40  55.6 │
+└────────────────────────┴─────────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┘
+                                               EXIT REASON STATS                                                
+┏━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Exit Reason ┃ Exits ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│         roi │    50 │         1.05 │         13.124 │         1.31 │ 1 day, 7:15:00 │   50     0     0   100 │
+│   stop_loss │    40 │        -3.81 │        -38.216 │        -3.82 │ 1 day, 6:54:00 │    0     0    40     0 │
+│       TOTAL │    90 │        -1.11 │        -25.092 │        -2.51 │ 1 day, 7:06:00 │   50     0    40  55.6 │
+└─────────────┴───────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┘
+                                                             MIXED TAG STATS                                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃              Enter Tag ┃ Exit Reason ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ ema_cross_rsi_momentum │         roi │     50 │         1.05 │         13.124 │         1.31 │ 1 day, 7:15:00 │   50     0     0   100 │
+│ ema_cross_rsi_momentum │   stop_loss │     40 │        -3.81 │        -38.216 │        -3.82 │ 1 day, 6:54:00 │    0     0    40     0 │
+│                  TOTAL │             │     90 │        -1.11 │        -25.092 │        -2.51 │ 1 day, 7:06:00 │   50     0    40  55.6 │
+└────────────────────────┴─────────────┴────────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┘
+                                   SUMMARY METRICS                                    
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                                 ┃ Value                                     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Backtesting from                       │ 2026-05-01 00:00:00                       │
+│ Backtesting to                         │ 2026-08-31 00:00:00                       │
+│ Trading Mode                           │ Spot                                      │
+│ Max open trades                        │ 2                                         │
+│                                        │                                           │
+│ Total/Daily Avg Trades                 │ 90 / 0.74                                 │
+│ Starting balance                       │ 1000 GBP                                  │
+│ Final balance                          │ 974.908 GBP                               │
+│ Absolute profit                        │ -25.092 GBP                               │
+│ Total profit %                         │ -2.51%                                    │
+│ CAGR %                                 │ -7.32%                                    │
+│ Sharpe (closed trades)                 │ -6.47                                     │
+│ Sortino (closed trades)                │ -96.29                                    │
+│ Calmar (closed trades)                 │ -13.96                                    │
+│ SQN                                    │ -4.33                                     │
+│ Mean profit p-value                    │ 3.841e-05                                 │
+│ Profit factor                          │ 0.34                                      │
+│ Expectancy (Ratio)                     │ -0.28 (-0.29)                             │
+│ Avg. daily profit                      │ -0.206 GBP                                │
+│ Avg. stake amount                      │ 25 GBP                                    │
+│ Market change                          │ 10.90%                                    │
+│ Total trade volume                     │ 4510.837 GBP                              │
+│                                        │                                           │
+│ Best Pair                              │ LINK/GBP -0.21%                           │
+│ Worst Pair                             │ SOL/GBP -0.74%                            │
+│ Best trade                             │ ETH/GBP 2.00%                             │
+│ Worst trade                            │ LINK/GBP -4.65%                           │
+│ Best day                               │ 0.753 GBP                                 │
+│ Worst day                              │ -2.115 GBP                                │
+│ Days win/draw/lose                     │ 34 / 59 / 28                              │
+│ Min/Max/Avg. Duration Winners          │ 0d 03:30 / 7d 15:00 / 1d 07:15            │
+│ Min/Max/Avg. Duration Losers           │ 0d 02:15 / 4d 01:00 / 1d 06:54            │
+│ Max Consecutive Wins / Loss            │ 8 / 7                                     │
+│ Rejected Entry signals                 │ 43                                        │
+│ Entry/Exit Timeouts                    │ 0 / 0                                     │
+│                                        │                                           │
+│ Min/Max balance (closed trades)        │ 973.8 GBP / 1002.008 GBP                  │
+│ Max % of account underwater            │ 2.82%                                     │
+│ Absolute drawdown                      │ 28.208 GBP (2.82%)                        │
+│ Drawdown duration                      │ 93 days 01:30:00                          │
+│ Profit at drawdown start               │ 2.008 GBP                                 │
+│ Profit at drawdown end                 │ -26.2 GBP                                 │
+│ Drawdown start                         │ 2026-05-10 17:00:00                       │
+│ Drawdown end                           │ 2026-08-11 18:30:00                       │
+│                                        │                                           │
+│ Wallet based Metrics                   │                                           │
+│ Min/Max balance (wallet balance)       │ 972.751 GBP / 1002.4 GBP                  │
+│ Min/Max balance dates (wallet balance) │ 2026-08-16 22:45:00 / 2026-05-10 20:00:00 │
+│ Max % of account underwater (balance)  │ 2.96%                                     │
+│ Absolute drawdown (wallet balance)     │ 29.649 GBP (2.96%)                        │
+│ Drawdown duration                      │ 98 days 02:45:00                          │
+│ Profit at drawdown start               │ 2.4 GBP                                   │
+│ Profit at drawdown end                 │ -27.249 GBP                               │
+│ Drawdown start                         │ 2026-05-10 20:00:00                       │
+│ Drawdown end                           │ 2026-08-16 22:45:00                       │
+│ Sharpe (daily wallet balance)          │ -5.87                                     │
+│ Sortino (daily wallet balance)         │ -6.98                                     │
+│ Calmar (daily wallet balance)          │ -13.39                                    │
+└────────────────────────────────────────┴───────────────────────────────────────────┘
+
+Backtested 2026-05-01 00:00:00 -> 2026-08-31 00:00:00 | Max open trades : 2
+                                                             STRATEGY SUMMARY                                                             
+┏━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃         Strategy ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃          Drawdown ┃
+┡━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ MomentumStrategy │     90 │        -1.11 │        -25.092 │        -2.51 │ 1 day, 7:06:00 │   50     0    40  55.6 │ 28.208 GBP  2.82% │
+└──────────────────┴────────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┴───────────────────┘
+EXIT_CODE=0
+========== BACKTEST 20260901-20261214 ==========
+2026-12-28 07:34:27,312 - freqtrade - INFO - freqtrade 2026.11
+2026-12-28 07:34:27,924 - numexpr.utils - INFO - NumExpr defaulting to 4 threads.
+2026-12-28 07:34:31,298 - freqtrade.configuration.load_config - INFO - Using config: user_data/config.json ...
+2026-12-28 07:34:31,301 - freqtrade.loggers - INFO - Enabling colorized output.
+2026-12-28 07:34:31,302 - freqtrade.loggers - INFO - Logfile configured
+2026-12-28 07:34:31,302 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-12-28 07:34:31,303 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 2 ...
+2026-12-28 07:34:31,303 - freqtrade.configuration.configuration - INFO - Parameter --fee detected, setting fee to: 0.004 ...
+2026-12-28 07:34:31,303 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20260901-20261214 ...
+2026-12-28 07:34:31,457 - freqtrade.configuration.configuration - INFO - Using user-data directory: /freqtrade/user_data ...
+2026-12-28 07:34:31,459 - freqtrade.configuration.configuration - INFO - Using data directory: /freqtrade/user_data/data/kraken ...
+2026-12-28 07:34:31,459 - freqtrade.configuration.configuration - INFO - Parameter --cache=day detected ...
+2026-12-28 07:34:31,460 - freqtrade.configuration.configuration - INFO - Filter trades by timerange: 20260901-20261214
+2026-12-28 07:34:31,461 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-12-28 07:34:31,467 - freqtrade.exchange.check_exchange - INFO - Exchange "kraken" is officially supported by the Freqtrade development team.
+2026-12-28 07:34:31,468 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-12-28 07:34:31,468 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-12-28 07:34:31,471 - freqtrade.commands.optimize_commands - INFO - Starting freqtrade in Backtesting mode
+2026-12-28 07:34:31,472 - freqtrade.exchange.exchange - INFO - Instance is running with dry_run enabled
+2026-12-28 07:34:31,472 - freqtrade.exchange.exchange - INFO - Using CCXT 4.5.94
+2026-12-28 07:34:31,479 - freqtrade.exchange.exchange - INFO - Using Exchange "Kraken"
+2026-12-28 07:34:36,011 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange class 'Kraken' ...
+/freqtrade/user_data/strategies/momentum-strategy.py:6: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  from freqtrade.vendor.qtpylib import indicators as qtpylib
+2026-12-28 07:34:36,078 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy MomentumStrategy from '/freqtrade/user_data/strategies/momentum-strategy.py'...
+2026-12-28 07:34:36,079 - freqtrade.strategy.hyper - INFO - Found no parameter file.
+2026-12-28 07:34:36,080 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
+2026-12-28 07:34:36,080 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: GBP.
+2026-12-28 07:34:36,081 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 25.
+2026-12-28 07:34:36,081 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-12-28 07:34:36,087 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 2.
+2026-12-28 07:34:36,088 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 0.06, '60': 0.04, '180': 0.02, '360': 0.01}
+2026-12-28 07:34:36,090 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 15m
+2026-12-28 07:34:36,092 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.03
+2026-12-28 07:34:36,093 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-12-28 07:34:36,093 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.0
+2026-12-28 07:34:36,094 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-12-28 07:34:36,094 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: False
+2026-12-28 07:34:36,094 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-12-28 07:34:36,095 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'limit', 'exit': 'limit', 'stoploss': 'limit', 'stoploss_on_exchange': False, 
+'stoploss_on_exchange_interval': 60}
+2026-12-28 07:34:36,095 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-12-28 07:34:36,096 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: GBP
+2026-12-28 07:34:36,096 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 25
+2026-12-28 07:34:36,096 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 50
+2026-12-28 07:34:36,097 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-12-28 07:34:36,097 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: False
+2026-12-28 07:34:36,098 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: False
+2026-12-28 07:34:36,099 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: False
+2026-12-28 07:34:36,100 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-12-28 07:34:36,100 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-12-28 07:34:36,101 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-12-28 07:34:36,103 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False
+2026-12-28 07:34:36,104 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
+2026-12-28 07:34:36,107 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 2
+2026-12-28 07:34:36,108 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-12-28 07:34:36,116 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/freqtrade/freqtrade/plugins/pairlist/StaticPairList.py'...
+2026-12-28 07:34:36,128 - freqtrade.optimize.backtesting - INFO - Using fee 0.4000% from config.
+2026-12-28 07:34:36,303 - freqtrade.data.converter.converter - INFO - Missing data fillup for BTC/GBP, 15m: before: 9918 - after: 10035 - 1.18%
+2026-12-28 07:34:36,337 - freqtrade.data.converter.converter - INFO - Missing data fillup for ETH/GBP, 15m: before: 9572 - after: 10034 - 4.83%
+2026-12-28 07:34:36,380 - freqtrade.data.converter.converter - INFO - Missing data fillup for SOL/GBP, 15m: before: 9710 - after: 10035 - 3.35%
+2026-12-28 07:34:36,414 - freqtrade.data.converter.converter - INFO - Missing data fillup for XRP/GBP, 15m: before: 8939 - after: 10034 - 12.25%
+2026-12-28 07:34:36,425 - freqtrade.data.history.datahandlers.idatahandler - WARNING - LINK/GBP, spot, 15m, data starts at 2026-08-31 12:00:00
+2026-12-28 07:34:36,451 - freqtrade.data.converter.converter - INFO - Missing data fillup for LINK/GBP, 15m: before: 4105 - after: 10033 - 144.41%
+2026-12-28 07:34:36,455 - freqtrade.optimize.backtesting - INFO - Loading data from 2026-08-31 11:30:00 up to 2026-12-14 00:00:00 (104 days).
+2026-12-28 07:34:37,088 - freqtrade.optimize.backtesting - INFO - Dataload complete. Calculating indicators
+2026-12-28 07:34:37,091 - freqtrade.optimize.backtesting - INFO - Running backtesting for Strategy MomentumStrategy
+2026-12-28 07:34:37,092 - momentum-strategy - INFO - Custom daily risk manager disabled in backtest mode.
+2026-12-28 07:34:37,137 - freqtrade.optimize.backtesting - INFO - Backtesting with data from 2026-09-01 00:00:00 up to 2026-12-14 00:00:00 (104 days).
+backtest ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4       100% • 0:00:01 • 0:00:00
+backtest ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9984/9984 100% • 0:00:02 • 0:00:00
+2026-12-28 07:34:39,302 - freqtrade.misc - INFO - dumping json to "/freqtrade/user_data/backtest_results/backtest-result-2026-12-28_07-34-39.meta.json"
+Result for strategy MomentumStrategy
+                                              BACKTESTING REPORT                                               
+┏━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃     Pair ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃    Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│  BTC/GBP │     14 │         0.39 │          1.369 │         0.14 │ 1 day, 19:21:00 │   12     0     2  85.7 │
+│  XRP/GBP │     15 │        -0.52 │         -1.973 │         -0.2 │        17:56:00 │   10     0     5  66.7 │
+│  ETH/GBP │     13 │        -0.76 │         -2.476 │        -0.25 │  1 day, 3:05:00 │    8     0     5  61.5 │
+│ LINK/GBP │      7 │        -1.54 │         -2.706 │        -0.27 │        19:09:00 │    3     0     4  42.9 │
+│  SOL/GBP │     16 │        -1.63 │         -6.528 │        -0.65 │  1 day, 5:28:00 │    7     0     9  43.8 │
+│    TOTAL │     65 │        -0.75 │        -12.314 │        -1.23 │  1 day, 4:12:00 │   40     0    25  61.5 │
+└──────────┴────────┴──────────────┴────────────────┴──────────────┴─────────────────┴────────────────────────┘
+                                         LEFT OPEN TRADES REPORT                                         
+┏━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Pair ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃ Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ TOTAL │      0 │          0.0 │          0.000 │          0.0 │         0:00 │    0     0     0     0 │
+└───────┴────────┴──────────────┴────────────────┴──────────────┴──────────────┴────────────────────────┘
+                                                       ENTER TAG STATS                                                       
+┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃              Enter Tag ┃ Entries ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ ema_cross_rsi_momentum │      65 │        -0.75 │        -12.314 │        -1.23 │ 1 day, 4:12:00 │   40     0    25  61.5 │
+│                  TOTAL │      65 │        -0.75 │        -12.314 │        -1.23 │ 1 day, 4:12:00 │   40     0    25  61.5 │
+└────────────────────────┴─────────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┘
+                                               EXIT REASON STATS                                                
+┏━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Exit Reason ┃ Exits ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│         roi │    40 │         1.13 │         11.392 │         1.14 │ 1 day, 5:21:00 │   40     0     0   100 │
+│   stop_loss │    25 │        -3.78 │        -23.706 │        -2.37 │ 1 day, 2:23:00 │    0     0    25     0 │
+│       TOTAL │    65 │        -0.75 │        -12.314 │        -1.23 │ 1 day, 4:12:00 │   40     0    25  61.5 │
+└─────────────┴───────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┘
+                                                             MIXED TAG STATS                                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃              Enter Tag ┃ Exit Reason ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ ema_cross_rsi_momentum │         roi │     40 │         1.13 │         11.392 │         1.14 │ 1 day, 5:21:00 │   40     0     0   100 │
+│ ema_cross_rsi_momentum │   stop_loss │     25 │        -3.78 │        -23.706 │        -2.37 │ 1 day, 2:23:00 │    0     0    25     0 │
+│                  TOTAL │             │     65 │        -0.75 │        -12.314 │        -1.23 │ 1 day, 4:12:00 │   40     0    25  61.5 │
+└────────────────────────┴─────────────┴────────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┘
+                                   SUMMARY METRICS                                    
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                                 ┃ Value                                     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Backtesting from                       │ 2026-09-01 00:00:00                       │
+│ Backtesting to                         │ 2026-12-14 00:00:00                       │
+│ Trading Mode                           │ Spot                                      │
+│ Max open trades                        │ 2                                         │
+│                                        │                                           │
+│ Total/Daily Avg Trades                 │ 65 / 0.62                                 │
+│ Starting balance                       │ 1000 GBP                                  │
+│ Final balance                          │ 987.686 GBP                               │
+│ Absolute profit                        │ -12.314 GBP                               │
+│ Total profit %                         │ -1.23%                                    │
+│ CAGR %                                 │ -4.26%                                    │
+│ Sharpe (closed trades)                 │ -3.75                                     │
+│ Sortino (closed trades)                │ -279.59                                   │
+│ Calmar (closed trades)                 │ -16.68                                    │
+│ SQN                                    │ -2.51                                     │
+│ Mean profit p-value                    │ 0.01451                                   │
+│ Profit factor                          │ 0.48                                      │
+│ Expectancy (Ratio)                     │ -0.19 (-0.20)                             │
+│ Avg. daily profit                      │ -0.118 GBP                                │
+│ Avg. stake amount                      │ 25 GBP                                    │
+│ Market change                          │ -37.83%                                   │
+│ Total trade volume                     │ 3263.683 GBP                              │
+│                                        │                                           │
+│ Best Pair                              │ BTC/GBP 0.14%                             │
+│ Worst Pair                             │ SOL/GBP -0.65%                            │
+│ Best trade                             │ ETH/GBP 2.00%                             │
+│ Worst trade                            │ LINK/GBP -3.89%                           │
+│ Best day                               │ 1.003 GBP                                 │
+│ Worst day                              │ -1.922 GBP                                │
+│ Days win/draw/lose                     │ 26 / 53 / 23                              │
+│ Min/Max/Avg. Duration Winners          │ 0d 03:00 / 7d 12:45 / 1d 05:21            │
+│ Min/Max/Avg. Duration Losers           │ 0d 02:45 / 4d 23:15 / 1d 02:23            │
+│ Max Consecutive Wins / Loss            │ 9 / 5                                     │
+│ Rejected Entry signals                 │ 14                                        │
+│ Entry/Exit Timeouts                    │ 0 / 0                                     │
+│                                        │                                           │
+│ Min/Max balance (closed trades)        │ 986.682 GBP / 1000.251 GBP                │
+│ Max % of account underwater            │ 1.36%                                     │
+│ Absolute drawdown                      │ 13.569 GBP (1.36%)                        │
+│ Drawdown duration                      │ 96 days 01:15:00                          │
+│ Profit at drawdown start               │ 0.251 GBP                                 │
+│ Profit at drawdown end                 │ -13.318 GBP                               │
+│ Drawdown start                         │ 2026-09-03 13:30:00                       │
+│ Drawdown end                           │ 2026-12-08 14:45:00                       │
+│                                        │                                           │
+│ Wallet based Metrics                   │                                           │
+│ Min/Max balance (wallet balance)       │ 985.846 GBP / 1000.46 GBP                 │
+│ Min/Max balance dates (wallet balance) │ 2026-12-09 03:30:00 / 2026-09-06 23:45:00 │
+│ Max % of account underwater (balance)  │ 1.46%                                     │
+│ Absolute drawdown (wallet balance)     │ 14.614 GBP (1.46%)                        │
+│ Drawdown duration                      │ 93 days 03:45:00                          │
+│ Profit at drawdown start               │ 0.46 GBP                                  │
+│ Profit at drawdown end                 │ -14.154 GBP                               │
+│ Drawdown start                         │ 2026-09-06 23:45:00                       │
+│ Drawdown end                           │ 2026-12-09 03:30:00                       │
+│ Sharpe (daily wallet balance)          │ -4.21                                     │
+│ Sortino (daily wallet balance)         │ -5.03                                     │
+│ Calmar (daily wallet balance)          │ -15.64                                    │
+└────────────────────────────────────────┴───────────────────────────────────────────┘
+
+Backtested 2026-09-01 00:00:00 -> 2026-12-14 00:00:00 | Max open trades : 2
+                                                             STRATEGY SUMMARY                                                             
+┏━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃         Strategy ┃ Trades ┃ Avg Profit % ┃ Tot Profit GBP ┃ Tot Profit % ┃   Avg Duration ┃  Win  Draw  Loss  Win% ┃          Drawdown ┃
+┡━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ MomentumStrategy │     65 │        -0.75 │        -12.314 │        -1.23 │ 1 day, 4:12:00 │   40     0    25  61.5 │ 13.569 GBP  1.36% │
+└──────────────────┴────────┴──────────────┴────────────────┴──────────────┴────────────────┴────────────────────────┴───────────────────┘
+EXIT_CODE=0

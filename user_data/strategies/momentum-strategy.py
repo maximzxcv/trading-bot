@@ -92,6 +92,16 @@ class MomentumStrategy(IStrategy):
 
     def bot_start(self, **kwargs) -> None:
         runmode = self.config["runmode"].value
+        if runmode in ("backtest", "hyperopt"):
+            self.risk_manager = None
+            self.equity_provider = None
+            self.daily_loss_limit_reached = False
+            self.risk_status = "NORMAL"
+            logger.info(
+                "Custom daily risk manager disabled in %s mode.",
+                runmode,
+            )
+            return
 
         state_file = (
             f"user_data/risk/{runmode}_daily_state.json"
@@ -102,13 +112,20 @@ class MomentumStrategy(IStrategy):
         )
 
         self.daily_loss_limit_reached = False
+        self.risk_status = "NORMAL"
         self.equity_provider = EquityProvider(
             wallets=self.wallets,
             data_provider=self.dp,
             timeframe=self.timeframe,
         )
 
+    
     def bot_loop_start(self, current_time: datetime, **kwargs) -> None:
+        previous_status = self.risk_status
+        
+        if self.risk_manager is None:
+            return
+
         try:
             current_equity = self.equity_provider.get_current_equity(
                 stake_currency=self.config["stake_currency"],
@@ -118,16 +135,33 @@ class MomentumStrategy(IStrategy):
             self.daily_loss_limit_reached = (
                 self.risk_manager.check_daily_limit(
                     current_equity=current_equity,
-                    current_time=current_time
+                    current_time=current_time,
                 )
             )
 
-        except Exception:
-            logger.exception(
-                "Daily risk check failed. "
-                "Blocking new entries as a safety measure."
+            self.risk_status = (
+                "BLOCKED"
+                if self.daily_loss_limit_reached
+                else "NORMAL"
             )
+
+            if self.risk_status != previous_status:
+                logger.info(
+                    "Risk status changed: %s -> %s",
+                    previous_status,
+                    self.risk_status,
+                )
+
+        except Exception:
             self.daily_loss_limit_reached = True
+            self.risk_status = "ERROR"
+
+            if previous_status != "ERROR":
+                logger.exception(
+                    "Risk status changed: %s -> ERROR. "
+                    "New entries are blocked.",
+                    previous_status,
+                )
 
     def confirm_trade_entry(
         self,
