@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from math import isfinite
 from typing import Any
 
@@ -162,10 +162,7 @@ class M81StrategyBridge:
             raise StrategyBridgeError(
                 "Freqtrade DataFrame date values must be timezone-aware datetimes"
             )
-        if value.utcoffset() != timedelta(0):
-            raise StrategyBridgeError(
-                "Freqtrade DataFrame date values must be expressed in UTC"
-            )
+        # Match Candle Adapter semantics: any aware offset is normalized to UTC.
         return value.astimezone(_UTC)
 
 
