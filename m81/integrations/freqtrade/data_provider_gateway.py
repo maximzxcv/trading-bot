@@ -41,7 +41,9 @@ class FreqtradeDataProviderGateway:
         candle_adapter: FreqtradeCandleAdapter | None = None,
     ) -> None:
         self._data_provider = data_provider
-        self._candle_adapter = candle_adapter or FreqtradeCandleAdapter()
+        self._candle_adapter = (
+            FreqtradeCandleAdapter() if candle_adapter is None else candle_adapter
+        )
 
     def load_candles(
         self,
