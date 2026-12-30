@@ -404,6 +404,25 @@ When allow_both is used:
 - intrabar_order = UNKNOWN;
 - the algorithm makes no assumption about which extreme occurred first.
 
+Example (both events belong to the same candle; field values are abbreviated):
+
+~~~json
+{
+  "events": [
+    {
+      "type": "SWING_HIGH",
+      "same_candle_group_id": "<shared-group-id>",
+      "intrabar_order": "UNKNOWN"
+    },
+    {
+      "type": "SWING_LOW",
+      "same_candle_group_id": "<shared-group-id>",
+      "intrabar_order": "UNKNOWN"
+    }
+  ]
+}
+~~~
+
 Determining intrabar order using a lower timeframe is outside v1.
 
 ## 9. Data validation
@@ -486,6 +505,31 @@ SwingCalculationResult
 └── state: SwingDetectorState
 ~~~
 
+Example response (shortened):
+
+~~~json
+{
+  "events": [
+    {
+      "event_id": "<deterministic-event-id>",
+      "pair": "BTC/GBP",
+      "timeframe": "15m",
+      "type": "SWING_HIGH",
+      "price": 105.0,
+      "pivot_candle_open_time": "2026-12-30T10:30:00Z",
+      "confirmation_candle_open_time": "2026-12-30T11:00:00Z",
+      "confirmed_at": "2026-12-30T11:15:00Z"
+    }
+  ],
+  "state": {
+    "pair": "BTC/GBP",
+    "timeframe": "15m",
+    "last_processed_candle_open_time": "2026-12-30T11:00:00Z",
+    "state_version": 1
+  }
+}
+~~~
+
 Used for backtesting, initial historical calculation, restart recovery, and full recalculation.
 
 ### 11.2. Incremental calculation
@@ -506,6 +550,31 @@ Result type:
 SwingUpdateResult
 ├── added_events: tuple[SwingEvent, ...]
 └── state: SwingDetectorState
+~~~
+
+Example: assume the previous state has processed candles through 13:00. The incremental batch contains closed candles at 13:15, 13:30, and 13:45. The 13:15 candle has a Low of 97, lower than the two left and two right candles. After the 13:45 candle closes, a Swing Low is confirmed:
+
+~~~json
+{
+  "added_events": [
+    {
+      "event_id": "<deterministic-event-id>",
+      "pair": "BTC/GBP",
+      "timeframe": "15m",
+      "type": "SWING_LOW",
+      "price": 97.0,
+      "pivot_candle_open_time": "2026-12-30T13:15:00Z",
+      "confirmation_candle_open_time": "2026-12-30T13:45:00Z",
+      "confirmed_at": "2026-12-30T14:00:00Z"
+    }
+  ],
+  "state": {
+    "pair": "BTC/GBP",
+    "timeframe": "15m",
+    "last_processed_candle_open_time": "2026-12-30T13:45:00Z",
+    "state_version": 1
+  }
+}
 ~~~
 
 This operation is append-only:
@@ -541,14 +610,27 @@ SwingReconciliationResult
 
 Each item in updated_events is an UpdatedSwingEvent containing the previous and current SwingEvent objects. Event lists are returned in deterministic order: ascending confirmed_at, then pivot timestamp, then event type. This ordering is for stable presentation only and does not imply intrabar order.
 
-Example:
+Example: an old event is no longer valid after a historical candle correction, while another event retains its identity but its price changes.
 
 ~~~json
 {
   "added_events": [],
-  "updated_events": [],
+  "updated_events": [
+    {
+      "previous": {
+        "event_id": "<same-event-id>",
+        "type": "SWING_HIGH",
+        "price": 105.0
+      },
+      "current": {
+        "event_id": "<same-event-id>",
+        "type": "SWING_HIGH",
+        "price": 104.5
+      }
+    }
+  ],
   "removed_event_ids": [
-    "<old-event-id>"
+    "<removed-event-id>"
   ],
   "recalculated_from": "2026-12-30T10:30:00Z"
 }
