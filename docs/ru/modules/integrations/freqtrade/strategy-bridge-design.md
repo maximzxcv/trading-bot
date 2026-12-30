@@ -1,6 +1,6 @@
 # M81 — Strategy Bridge для Freqtrade
 
-**Статус:** предлагаемый дизайн v1; ожидает утверждения пользователя  
+**Статус:** дизайн v1 утверждён; реализация закоммичена, ожидается запуск тестов  
 **Версия:** 0.1.0-draft  
 **Целевая версия API:** Freqtrade 2026.11 | **Рынок:** первоначально Spot
 
@@ -282,3 +282,37 @@ Bridge зависит от явных доменных/аналитически�
 - Strategy callbacks и bot_start()/bot_loop_start(): https://www.freqtrade.io/en/2026.11/strategy-callbacks/
 - Strategy customization, ограничения DataProvider и informative pairs: https://www.freqtrade.io/en/2026.11/strategy-customization/
 - Исходный код IStrategy API (tag 2026.11): https://github.com/freqtrade/freqtrade/blob/2026.11/freqtrade/strategy/interface.py
+
+
+## 15. Статус реализации
+
+Реализованные файлы:
+- \`m81/integrations/freqtrade/strategy_bridge.py\` — пакетный анализ закрытых свечей, проекция в DataFrame, сохранение diagnostics и проверка строки подтверждения.
+- \`m81/integrations/freqtrade/strategy_config.py\` — строгая загрузка и проверка \`user_data/config.m81.json\`.
+- \`user_data/strategies/M81Strategy.py\` — тонкая Freqtrade IStrategy-оболочка; сигналы входа и выхода выключены.
+- \`m81/integrations/freqtrade/exceptions.py\` и \`__init__.py\` — ошибки Bridge и публичные exports.
+
+Добавленные тесты:
+- \`tests/unit/integrations/freqtrade/test_strategy_bridge.py\` — 11 тестов.
+- \`tests/unit/integrations/freqtrade/test_strategy_config.py\` — 7 тестов.
+- \`tests/integration/freqtrade/test_strategy_bridge.py\` — 5 Docker integration-тестов, включая загрузку через StrategyResolver и тестовую стратегию с @informative.
+
+Предыдущая база подтверждена пользователем: 59 unit-тестов прошли, а 4 DataProvider integration-теста прошли в Docker с Freqtrade 2026.11. Новые тесты добавлены в репозиторий, но ещё не запускались в пользовательском окружении. Ожидаемые итоги после этих изменений: 77 unit-тестов и 9 integration-тестов.
+
+Unit-тесты:
+\`\`\`bash
+source .venv/bin/activate
+python -m unittest discover -s tests/unit -t . -v
+\`\`\`
+
+Docker integration-тесты:
+\`\`\`bash
+docker run --rm \\
+  -v "$PWD:/workspace" \\
+  -w /workspace \\
+  --entrypoint python \\
+  freqtradeorg/freqtrade:2026.11 \\
+  -m unittest discover -s tests/integration -t . -v
+\`\`\`
+
+Integration suite подменяет только границы получения рыночных данных; подключение к Kraken не выполняется. Dry-run с подключённой биржей остаётся отдельным этапом операционной проверки.
