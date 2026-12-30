@@ -14,7 +14,6 @@ from typing import Any
 
 from m81.domain.exceptions import InvalidCandleError
 from m81.domain.market_data.candle import Candle, CandleSeries
-from m81.smc.swing.exceptions import UnsupportedTimeframeError
 from m81.smc.swing.timeframes import timeframe_to_timedelta
 
 from .diagnostics import CandleAdapterDiagnostics
@@ -244,8 +243,8 @@ class FreqtradeCandleAdapter:
         duration: timedelta,
         row_number: int,
     ) -> None:
-        # Freqtrade weekly candles are anchored to Monday 00:00 UTC.
-        anchor = _MONDAY_EPOCH if timeframe.endswith("w") else _UNIX_EPOCH
+        # Freqtrade anchors one-week intervals (1w and 7d) to Monday 00:00 UTC.
+        anchor = _MONDAY_EPOCH if duration == timedelta(weeks=1) else _UNIX_EPOCH
         if (open_time - anchor) % duration != timedelta(0):
             raise InvalidTimestampError(
                 f"date at input row {row_number} is not aligned to timeframe {timeframe}"
