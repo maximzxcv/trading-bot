@@ -1,5 +1,6 @@
 """Freqtrade integration boundary for M81."""
 
+from .data_provider_gateway import FreqtradeDataProviderGateway
 from .candle_adapter import (
     CandleAdapterDiagnostics,
     CandleAdapterResult,
@@ -12,4 +13,5 @@ __all__ = [
     "CandleAdapterResult",
     "CandleDataMode",
     "FreqtradeCandleAdapter",
+    "FreqtradeDataProviderGateway",
 ]
