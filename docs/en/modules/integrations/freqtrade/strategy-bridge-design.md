@@ -1,6 +1,6 @@
 # M81 — Freqtrade Strategy Bridge
 
-**Status:** Proposed v1 design; pending user approval  
+**Status:** Approved v1 design; implementation committed, test execution pending  
 **Version:** 0.1.0-draft  
 **Target API:** Freqtrade 2026.11 | **Market:** Spot-first
 
@@ -262,17 +262,21 @@ The bridge depends on explicit domain/analysis contracts, not the Freqtrade runt
 
 Potential future modules—MTF coordinator, incremental state manager, Strategy Engine and Risk Engine—require separate designs and approval.
 
-## 13. Approval checklist
+## 13. Approval and implementation decisions
 
-Before production implementation, approve:
-1. M81StrategyBridge name, placement and composition-based design.
-2. Lifecycle mapping and bot_start()/populate_indicators() responsibilities.
-3. Full-history batch conversion with HISTORICAL and no as_of for Freqtrade's closed DataFrame, regardless of runmode.
-4. Event projection by confirmation_candle_open_time.
-5. The four proposed DataFrame columns.
-6. @informative for fixed higher-timeframe inputs in v1; actual timeframes remain a separate decision.
-7. Analysis-only/no-trade behavior until Strategy Engine rules are designed.
-8. Stateless full-history calculation in v1.
+The user approved the v1 design. The following decisions are the implementation baseline:
+1. M81StrategyBridge is a composition-based component in m81/integrations/freqtrade.
+2. bot_start() loads and validates M81 config; populate_indicators() analyzes the supplied main DataFrame.
+3. The full closed-candle batch is converted with HISTORICAL and no as_of, regardless of Freqtrade runmode.
+4. Events are projected by confirmation_candle_open_time.
+5. The four documented DataFrame columns form the v1 projection API.
+6. @informative is the selected mechanism for fixed higher-timeframe inputs, but no production HTF is activated until the actual timeframe hierarchy is separately selected.
+7. Analysis-only/no-trade behavior remains in place until Strategy Engine rules are designed.
+8. Full-history stateless calculation is used in v1.
+
+The production M81Strategy wrapper exposes analyze_informative_dataframe() for future @informative-decorated methods. It deliberately does not hardcode a higher timeframe. The integration test uses a test-only subclass with @informative("1h") to exercise Freqtrade's real informative merge without selecting the production MTF hierarchy.
+
+The strategy's current class-level timeframe value of "15m" is a scaffold default only. It is not an approved final trading timeframe and must be explicitly finalized or overridden before operational use.
 
 ## 14. Verified Freqtrade 2026.11 sources
 
@@ -280,3 +284,37 @@ Before production implementation, approve:
 - Strategy callbacks and bot_start()/bot_loop_start(): https://www.freqtrade.io/en/2026.11/strategy-callbacks/
 - Strategy customization, DataProvider limits and informative pairs: https://www.freqtrade.io/en/2026.11/strategy-customization/
 - IStrategy API source (tag 2026.11): https://github.com/freqtrade/freqtrade/blob/2026.11/freqtrade/strategy/interface.py
+
+
+## 15. Implementation status
+
+Implemented files:
+- \`m81/integrations/freqtrade/strategy_bridge.py\` — closed-candle batch analysis, DataFrame projection, diagnostics preservation, and confirmation-row validation.
+- \`m81/integrations/freqtrade/strategy_config.py\` — strict loading and validation of \`user_data/config.m81.json\`.
+- \`user_data/strategies/M81Strategy.py\` — thin Freqtrade IStrategy wrapper; entry and exit signals remain disabled.
+- \`m81/integrations/freqtrade/exceptions.py\` and \`__init__.py\` — bridge errors and public exports.
+
+Tests added:
+- \`tests/unit/integrations/freqtrade/test_strategy_bridge.py\` — 11 tests.
+- \`tests/unit/integrations/freqtrade/test_strategy_config.py\` — 7 tests.
+- \`tests/integration/freqtrade/test_strategy_bridge.py\` — 5 Docker integration tests, including StrategyResolver loading and a test-only @informative strategy.
+
+The prior baseline is user-confirmed: 59 unit tests passed, and 4 DataProvider integration tests passed in Docker with Freqtrade 2026.11. The new tests have been committed but have not yet been executed in the user's environment. Expected totals after this change: 77 unit tests and 9 integration tests.
+
+Unit tests:
+\`\`\`bash
+source .venv/bin/activate
+python -m unittest discover -s tests/unit -t . -v
+\`\`\`
+
+Docker integration tests:
+\`\`\`bash
+docker run --rm \\
+  -v "$PWD:/workspace" \\
+  -w /workspace \\
+  --entrypoint python \\
+  freqtradeorg/freqtrade:2026.11 \\
+  -m unittest discover -s tests/integration -t . -v
+\`\`\`
+
+The integration suite stubs only market-data retrieval boundaries; it does not connect to Kraken. A connected-exchange dry-run remains a separate operational validation step.
