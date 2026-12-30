@@ -77,6 +77,12 @@ class TestFreqtradeCandleAdapter(unittest.TestCase):
         result = self.convert(dataframe(item))
         self.assertEqual(result.series.candles[0].open_time, BASE)
 
+    def test_seven_day_timeframe_uses_monday_week_boundary(self):
+        item = row(0)
+        item["date"] = datetime(2026, 12, 28, 0, 0, tzinfo=UTC)
+        result = self.convert(dataframe(item), timeframe="7d")
+        self.assertEqual(result.series.candles[0].open_time, datetime(2026, 12, 28, 0, 0, tzinfo=UTC))
+
     def test_live_requires_as_of(self):
         with self.assertRaises(InvalidAdapterModeError):
             self.convert(dataframe(row(0)), mode=CandleDataMode.LIVE)
