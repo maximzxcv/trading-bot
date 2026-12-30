@@ -281,7 +281,7 @@ The tests use the real DataProvider and its public get_pair_dataframe() method, 
 
 V1 supports Spot only, only Freqtrade-registered pairs/timeframes, only public get_pair_dataframe(), no custom cache/state, no automatic informative-pair registration, and no SMC Core invocation inside the Gateway.
 
-Potential separate future tasks: MTF orchestrator, incremental state manager, source-health monitoring, Strategy Bridge, and futures candle types.
+Potential separate future tasks: MTF orchestrator, incremental state manager, source-health monitoring, and futures candle types. The Strategy Bridge has been designed and implemented separately.
 
 ## 15. Approval and implementation status
 
@@ -289,7 +289,7 @@ The v1 design has been approved by the user. The Gateway contract and v1 scope a
 
 The Gateway implementation is in `m81/integrations/freqtrade/data_provider_gateway.py`; unit tests are in `tests/unit/integrations/freqtrade/test_data_provider_gateway.py`.
 
-Unit tests have been added, but execution in the user's WSL environment has not yet been confirmed. Integration tests with the real Freqtrade 2026.11 DataProvider remain a separate required step.
+The user confirmed that the combined 59-test M81 unit suite passes in WSL and the 4 DataProvider integration smoke tests pass in Docker with Freqtrade 2026.11. These integration tests use the real DataProvider class and public API while stubbing only the lower-level OHLCV retrieval functions. A connected-exchange Dry-run remains a separate operational validation step.
 
 Any material contract change requires updating both Russian and English documentation and tests.
 
