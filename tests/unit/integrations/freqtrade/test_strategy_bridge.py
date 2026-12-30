@@ -76,8 +76,21 @@ class TestM81StrategyBridge(unittest.TestCase):
         self.assertTrue(output["m81_swing_low"].eq(False).all())
 
     def test_projects_swing_low_onto_confirmation_row(self):
-        frame = make_frame()
-        frame.loc[2, ["open", "high", "low", "close"]] = [99.0, 103.0, 95.0, 100.0]
+        highs = [105, 104, 103, 102, 101]
+        lows = [100, 99, 95, 98, 97]
+        rows = []
+        for index, (high, low) in enumerate(zip(highs, lows, strict=True)):
+            rows.append(
+                {
+                    "date": pd.Timestamp(BASE) + pd.Timedelta(minutes=15 * index),
+                    "open": float(low + 1),
+                    "high": float(high),
+                    "low": float(low),
+                    "close": float(low + 2),
+                    "volume": 1.0,
+                }
+            )
+        frame = pd.DataFrame(rows)
         result = self.bridge.analyze_dataframe(
             frame, pair="BTC/GBP", timeframe="15m"
         )
@@ -100,10 +113,11 @@ class TestM81StrategyBridge(unittest.TestCase):
             swing_config=SwingConfig(),
             candle_adapter=adapter,
         )
-        bridge.analyze_dataframe(make_frame(), pair="ETH/GBP", timeframe="15m")
+        frame = make_frame()
+        bridge.analyze_dataframe(frame, pair="ETH/GBP", timeframe="15m")
         adapter.convert.assert_called_once()
         args, kwargs = adapter.convert.call_args
-        self.assertIs(args[0].equals(make_frame()), False)
+        self.assertIs(args[0], frame)
         self.assertEqual(kwargs["pair"], "ETH/GBP")
         self.assertEqual(kwargs["timeframe"], "15m")
         self.assertIs(kwargs["mode"], CandleDataMode.HISTORICAL)
