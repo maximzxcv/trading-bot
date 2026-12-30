@@ -299,7 +299,7 @@ SwingDetectorState
 └── state_version
 ~~~
 
-recent_candles contains up to left_bars + right_bars most recent real candles in the current continuous sequence. Synthetic candles are not included in this buffer.
+recent_candles contains up to left_bars + right_bars most recent real candles in the current continuous sequence. Synthetic candles are not included in this buffer. last_processed_candle_open_time records the latest input candle consumed, including a synthetic candle. sequence_start_time is the first real candle in the current continuous sequence, or null when no current sequence has started after a gap.
 
 Example (abbreviated):
 
@@ -310,7 +310,7 @@ Example (abbreviated):
   "algorithm_version": "1.0.0",
   "config_fingerprint": "<sha256>",
   "last_processed_candle_open_time": "2026-12-30T11:00:00Z",
-  "sequence_start_time": "2026-12-30T10:15:00Z",
+  "sequence_start_time": "2026-12-30T10:00:00Z",
   "recent_candles": [
     {
       "open_time": "2026-12-30T10:15:00Z",
@@ -459,9 +459,9 @@ The adapter must set is_synthetic = true for recognized Freqtrade fill-up rows. 
 
 - volume is zero;
 - open, high, low, and close equal the previous close;
-- the timestamp occupies an expected missing interval.
 
-This is a heuristic, not definitive provenance metadata. A genuine zero-volume candle with unchanged price may look identical. In an ambiguous case, v1 treats it as a sequence gap.
+
+This is a heuristic, not definitive provenance metadata. Freqtrade's fill-up transformation does not attach an explicit synthetic marker to the resulting OHLCV row. A genuine zero-volume candle with unchanged price may therefore look identical. In v1, any row matching the heuristic is conservatively treated as a sequence gap. If a future upstream adapter can provide reliable provenance, an explicit source marker should take precedence.
 
 The adapter must have integration tests against the actual Freqtrade 2026.11 DataFrame format. Core receives a Candle with is_synthetic already set and does not know how that flag was determined.
 
@@ -539,7 +539,7 @@ SwingReconciliationResult
 └── recalculated_from
 ~~~
 
-Each item in updated_events contains the previous and current versions of the event.
+Each item in updated_events is an UpdatedSwingEvent containing the previous and current SwingEvent objects. Event lists are returned in deterministic order: ascending confirmed_at, then pivot timestamp, then event type. This ordering is for stable presentation only and does not imply intrabar order.
 
 Example:
 
