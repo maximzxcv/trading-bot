@@ -1,0 +1,10 @@
+{
+  "config_version": 1,
+  "swing": {
+    "algorithm": "fractal_pivot",
+    "left_bars": 2,
+    "right_bars": 2,
+    "dual_swing_policy": "allow_both",
+    "timeframe_overrides": {}
+  }
+}
