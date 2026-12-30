@@ -1,7 +1,7 @@
 # M81 — Freqtrade Candle Adapter
 
-**Status:** Design specification; implementation requires separate approval  
-**Specification version:** 1.0.0-draft  
+**Status:** Approved v1 design; implementation authorized  
+**Specification version:** 1.0.0  
 **Scope:** M81 / Freqtrade integration layer  
 **Architecture:** M81 runs inside the Freqtrade Python runtime; the M81 core remains independent of Freqtrade
 
@@ -164,7 +164,7 @@ Rules:
 8. Candle does not contain pair or timeframe; those values belong to CandleSeries.
 9. The adapter does not round prices or volumes and does not alter source values.
 
-V1 supports only fixed timeframes understood by the M81 Freqtrade-independent parser (seconds, minutes, hours, days, and weeks). Calendar months and other variable intervals are not supported.
+V1 supports only fixed timeframes understood by the M81 Freqtrade-independent parser (seconds, minutes, hours, days, and weeks). Calendar months and other variable intervals are not supported. Open times must align to fixed timeframe boundaries in UTC. A one-week interval lasting exactly seven days (`1w` or `7d`) is anchored to Monday 00:00 UTC, matching Freqtrade.
 
 ## 7. Duplicates and time gaps
 
@@ -235,7 +235,7 @@ Proposed errors:
 
 | Error | Condition |
 |---|---|
-| MissingDataColumnError | Required column is missing |
+| InvalidDataFrameError | Input object is not a compatible DataFrame |\n| MissingDataColumnError | Required column is missing or duplicated |
 | InvalidTimestampError | Timestamp is missing, naive, or invalid |
 | InvalidMarketDataValueError | Non-numeric, non-finite, or invalid OHLCV |
 | ConflictingCandleError | Different candles share one timestamp |
@@ -278,7 +278,7 @@ The adapter does not import DataProvider or call its methods. This allows conver
 ### Unit tests
 
 1. Conversion of standard Freqtrade columns.
-2. Decimal conversion without binary-float artefacts.
+2. Decimal conversion without binary-float artefacts, including values supplied in float DataFrame columns.
 3. UTC timestamps and rejection of naive timestamps.
 4. Missing-column error.
 5. Rejection of NaN, Infinity, bool, and invalid OHLCV.
@@ -328,6 +328,6 @@ This document records the agreed key decisions:
 - Ambiguous zero-volume flat candles are conservatively classified as synthetic.
 - The adapter has no direct DataProvider access and stores no state.
 
-The full specification remains a proposal until separately approved. No production adapter code is created before that approval.
+The v1 design is approved and is the implementation contract. The production adapter and unit tests may be implemented within this contract. Integration checks against the real Freqtrade 2026.11 DataProvider must still be performed separately in the user's environment.
 
 After approval, implementation must be accompanied by unit tests and integration tests against Freqtrade 2026.11. Any material contract change requires updating both Russian and English documentation.
