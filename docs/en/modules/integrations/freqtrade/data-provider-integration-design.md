@@ -254,6 +254,17 @@ One Gateway call performs one DataProvider request. The main DataFrame is not re
 
 Unit tests with a fake DataProvider do not replace an integration run inside Freqtrade.
 
+A smoke suite using the real Freqtrade DataProvider class is also included:
+`tests/integration/freqtrade/test_data_provider_gateway.py`.
+
+Run it with:
+
+~~~bash
+python -m unittest discover -s tests/integration -t . -v
+~~~
+
+The tests use the real DataProvider and its public get_pair_dataframe() method, but stub only the lower-level OHLCV retrieval methods (ohlcv / historic_ohlcv). They verify runmode routing and Gateway integration without network requests, exchange credentials, or a real Exchange. This does not replace a full Dry-run against a connected exchange.
+
 ## 13. Acceptance criteria
 
 - Main and additional data are not mixed.
