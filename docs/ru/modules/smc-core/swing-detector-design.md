@@ -404,6 +404,25 @@ Default: allow_both.
 - intrabar_order = UNKNOWN;
 - алгоритм не делает предположений о том, какой экстремум возник первым.
 
+Пример (оба события относятся к одной свече; поля сокращены):
+
+~~~json
+{
+  "events": [
+    {
+      "type": "SWING_HIGH",
+      "same_candle_group_id": "<shared-group-id>",
+      "intrabar_order": "UNKNOWN"
+    },
+    {
+      "type": "SWING_LOW",
+      "same_candle_group_id": "<shared-group-id>",
+      "intrabar_order": "UNKNOWN"
+    }
+  ]
+}
+~~~
+
 Определение внутрисвечной последовательности с помощью младшего timeframe не входит в v1.
 
 ## 9. Валидация данных
@@ -486,6 +505,31 @@ SwingCalculationResult
 └── state: SwingDetectorState
 ~~~
 
+Пример результата (сокращённый):
+
+~~~json
+{
+  "events": [
+    {
+      "event_id": "<deterministic-event-id>",
+      "pair": "BTC/GBP",
+      "timeframe": "15m",
+      "type": "SWING_HIGH",
+      "price": 105.0,
+      "pivot_candle_open_time": "2026-12-30T10:30:00Z",
+      "confirmation_candle_open_time": "2026-12-30T11:00:00Z",
+      "confirmed_at": "2026-12-30T11:15:00Z"
+    }
+  ],
+  "state": {
+    "pair": "BTC/GBP",
+    "timeframe": "15m",
+    "last_processed_candle_open_time": "2026-12-30T11:00:00Z",
+    "state_version": 1
+  }
+}
+~~~
+
 Используется для backtesting, первичного расчёта истории, восстановления после перезапуска и полного пересчёта.
 
 ### 11.2. Incremental calculation
@@ -506,6 +550,31 @@ result = detector.update(
 SwingUpdateResult
 ├── added_events: tuple[SwingEvent, ...]
 └── state: SwingDetectorState
+~~~
+
+Пример: предыдущее состояние обработало свечи до 13:00. Incremental batch содержит закрытые свечи 13:15, 13:30 и 13:45. Свеча 13:15 имеет Low 97, который ниже Low двух свечей слева и двух справа. После закрытия свечи 13:45 подтверждается Swing Low:
+
+~~~json
+{
+  "added_events": [
+    {
+      "event_id": "<deterministic-event-id>",
+      "pair": "BTC/GBP",
+      "timeframe": "15m",
+      "type": "SWING_LOW",
+      "price": 97.0,
+      "pivot_candle_open_time": "2026-12-30T13:15:00Z",
+      "confirmation_candle_open_time": "2026-12-30T13:45:00Z",
+      "confirmed_at": "2026-12-30T14:00:00Z"
+    }
+  ],
+  "state": {
+    "pair": "BTC/GBP",
+    "timeframe": "15m",
+    "last_processed_candle_open_time": "2026-12-30T13:45:00Z",
+    "state_version": 1
+  }
+}
 ~~~
 
 Операция append-only:
@@ -541,14 +610,27 @@ SwingReconciliationResult
 
 Каждый элемент updated_events — это UpdatedSwingEvent, содержащий предыдущий и новый объекты SwingEvent. Списки событий возвращаются в детерминированном порядке: по возрастанию confirmed_at, затем pivot timestamp и типу события. Этот порядок нужен только для стабильного представления результатов и не определяет внутрисвечную последовательность.
 
-Пример результата:
+Пример: после исправления исторической свечи старое событие перестало быть валидным, а у другого события сохранилась идентичность, но изменилась цена.
 
 ~~~json
 {
   "added_events": [],
-  "updated_events": [],
+  "updated_events": [
+    {
+      "previous": {
+        "event_id": "<same-event-id>",
+        "type": "SWING_HIGH",
+        "price": 105.0
+      },
+      "current": {
+        "event_id": "<same-event-id>",
+        "type": "SWING_HIGH",
+        "price": 104.5
+      }
+    }
+  ],
   "removed_event_ids": [
-    "<old-event-id>"
+    "<removed-event-id>"
   ],
   "recalculated_from": "2026-12-30T10:30:00Z"
 }
