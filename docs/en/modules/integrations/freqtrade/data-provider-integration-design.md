@@ -1,7 +1,7 @@
 # M81 — Freqtrade DataProvider Integration Layer
 
-**Status:** Design proposal; implementation requires separate approval  
-**Version:** 1.0.0-draft  
+**Status:** Approved v1 design; implementation authorized  
+**Version:** 1.0.0  
 **Target API version:** Freqtrade 2026.11
 
 ## 1. Purpose
@@ -272,17 +272,13 @@ V1 supports Spot only, only Freqtrade-registered pairs/timeframes, only public g
 
 Potential separate future tasks: MTF orchestrator, incremental state manager, source-health monitoring, Strategy Bridge, and futures candle types.
 
-## 15. Design approval gate
+## 15. Approval and implementation status
 
-This document is a proposal, not authorization to implement.
+The v1 design has been approved by the user. The Gateway contract and v1 scope are the implementation baseline.
 
-Before coding, confirm:
-- Gateway name and public contract;
-- requirement for evaluation_time on point-in-time requests;
-- Gateway use only for additional pairs/timeframes and callbacks, while the main DataFrame is supplied directly by populate_indicators();
-- supported runmodes and Spot-only limitation;
-- error policy, missing informative-data handling, and caching;
-- acceptance criteria.
+The Gateway implementation is in `m81/integrations/freqtrade/data_provider_gateway.py`; unit tests are in `tests/unit/integrations/freqtrade/test_data_provider_gateway.py`.
+
+Unit tests have been added, but execution in the user's WSL environment has not yet been confirmed. Integration tests with the real Freqtrade 2026.11 DataProvider remain a separate required step.
 
 Any material contract change requires updating both Russian and English documentation and tests.
 
