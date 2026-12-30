@@ -52,6 +52,14 @@ class UnsupportedCandleTypeError(CandleAdapterError, ValueError):
     """The requested Freqtrade candle type is outside the v1 Spot scope."""
 
 
+class StrategyBridgeError(CandleAdapterError):
+    """The Freqtrade strategy bridge could not produce a consistent analysis result."""
+
+
+class ConfirmationCandleNotFoundError(StrategyBridgeError, ValueError):
+    """A confirmed SMC event cannot be mapped to its confirmation candle row."""
+
+
 __all__ = [
     "CandleAdapterError",
     "InvalidDataFrameError",
@@ -67,4 +75,6 @@ __all__ = [
     "DataProviderContractError",
     "MarketDataUnavailableError",
     "UnsupportedCandleTypeError",
+    "StrategyBridgeError",
+    "ConfirmationCandleNotFoundError",
 ]
