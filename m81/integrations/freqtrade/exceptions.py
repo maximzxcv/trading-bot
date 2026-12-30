@@ -32,6 +32,26 @@ class EmptyMarketDataError(CandleAdapterError, ValueError):
     """No usable market-data rows remain after validation and filtering."""
 
 
+class UnsupportedRunModeError(CandleAdapterError, ValueError):
+    """The DataProvider runmode is not supported by M81."""
+
+
+class InvalidEvaluationTimeError(CandleAdapterError, ValueError):
+    """The point-in-time evaluation timestamp is missing or invalid."""
+
+
+class DataProviderContractError(CandleAdapterError, TypeError):
+    """The supplied DataProvider does not expose the expected public API."""
+
+
+class MarketDataUnavailableError(CandleAdapterError, ValueError):
+    """DataProvider has no OHLCV rows for the requested pair/timeframe."""
+
+
+class UnsupportedCandleTypeError(CandleAdapterError, ValueError):
+    """The requested Freqtrade candle type is outside the v1 Spot scope."""
+
+
 __all__ = [
     "CandleAdapterError",
     "InvalidDataFrameError",
@@ -42,4 +62,9 @@ __all__ = [
     "UnsupportedTimeframeError",
     "InvalidAdapterModeError",
     "EmptyMarketDataError",
+    "UnsupportedRunModeError",
+    "InvalidEvaluationTimeError",
+    "DataProviderContractError",
+    "MarketDataUnavailableError",
+    "UnsupportedCandleTypeError",
 ]
