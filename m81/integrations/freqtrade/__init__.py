@@ -14,4 +14,11 @@ __all__ = [
     "CandleDataMode",
     "FreqtradeCandleAdapter",
     "FreqtradeDataProviderGateway",
+    "M81StrategyAnalysisResult",
+    "M81StrategyBridge",
+    "M81ConfigurationError",
+    "load_swing_config",
 ]
+
+from .strategy_bridge import M81StrategyAnalysisResult, M81StrategyBridge
+from .strategy_config import M81ConfigurationError, load_swing_config
