@@ -78,7 +78,9 @@ class TestM81StrategyBridgeIntegration(unittest.TestCase):
     def test_strategy_is_discoverable_by_freqtrade_strategy_resolver(self):
         self.assertTrue(issubclass(M81Strategy, IStrategy))
         strategy = StrategyResolver.load_strategy(make_strategy_config())
-        self.assertIsInstance(strategy, M81Strategy)
+        # The resolver may load the same source file under its own module name.
+        self.assertEqual(strategy.__class__.__name__, "M81Strategy")
+        self.assertIsInstance(strategy, IStrategy)
         self.assertEqual(strategy.timeframe, "15m")
 
     def test_bot_start_loads_tracked_m81_config_and_initializes_bridge(self):
