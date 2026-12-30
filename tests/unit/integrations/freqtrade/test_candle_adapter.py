@@ -63,6 +63,14 @@ class TestFreqtradeCandleAdapter(unittest.TestCase):
         self.assertEqual(first.close, Decimal("101.00"))
         self.assertEqual(result.diagnostics.output_rows, 2)
 
+    def test_float_values_are_converted_through_decimal_string(self):
+        item = row(0, open_=100.1, high=101.2, low=99.1, close=100.8, volume=1.5)
+        result = self.convert(dataframe(item))
+        candle = result.series.candles[0]
+        self.assertEqual(candle.open, Decimal("100.1"))
+        self.assertEqual(candle.high, Decimal("101.2"))
+        self.assertEqual(candle.volume, Decimal("1.5"))
+
     def test_normalizes_timezone_aware_non_utc_timestamps(self):
         item = row(0)
         item["date"] = pd.Timestamp("2026-12-30T11:00:00+01:00")
