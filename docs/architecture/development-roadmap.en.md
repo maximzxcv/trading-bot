@@ -3,6 +3,23 @@
 **Status:** Proposed sequence based on the agreed architecture  
 **Scope:** Initial Spot release using Freqtrade and Kraken
 
+## Mandatory design gate for every M81 module
+
+Before implementation of any M81 module begins, discuss and agree its detailed architecture and principles. This applies individually to SMC Core, Strategy Engine, Risk Engine, shared domain models and the Freqtrade integration layer.
+
+The module design review must cover:
+- Purpose, scope and non-goals.
+- Responsibilities and boundaries.
+- Interfaces, inputs, outputs and data models.
+- Dependencies and dependency rules.
+- Algorithms, business rules and configuration.
+- State management, error handling and failure modes.
+- Unit/integration tests and acceptance criteria.
+- Freqtrade-specific integration, where applicable.
+- Future extraction considerations.
+
+Do not start production implementation until the design is agreed. Update the bilingual documentation when an agreed design decision changes.
+
 ## Phase 1 — Architecture foundation
 - Inspect the existing project, Freqtrade version, configuration and dependencies.
 - Confirm supported Freqtrade integration points.
