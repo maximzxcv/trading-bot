@@ -254,6 +254,17 @@ DataProvider уже управляет данными и кэширование�
 
 Unit-тесты с fake DataProvider не заменяют интеграционный запуск внутри Freqtrade.
 
+В репозитории также добавлен smoke suite с настоящим классом Freqtrade DataProvider:
+`tests/integration/freqtrade/test_data_provider_gateway.py`.
+
+Запуск:
+
+~~~bash
+python -m unittest discover -s tests/integration -t . -v
+~~~
+
+Тесты используют настоящий DataProvider и его публичный get_pair_dataframe(), но подменяют только нижние методы получения OHLCV (ohlcv / historic_ohlcv). Они проверяют маршрутизацию runmode и интеграцию с Gateway без сетевых запросов, биржевых ключей и реального Exchange. Это не заменяет полноценный Dry-run на подключённой бирже.
+
 ## 13. Критерии приёмки
 
 - Основные и дополнительные данные не смешиваются.
