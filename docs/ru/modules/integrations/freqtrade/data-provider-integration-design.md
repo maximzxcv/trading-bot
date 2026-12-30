@@ -281,7 +281,7 @@ python -m unittest discover -s tests/integration -t . -v
 
 V1: только Spot, только зарегистрированные Freqtrade пары/timeframe, только публичный get_pair_dataframe(), без собственного кэша/состояния, без регистрации informative pairs и без запуска SMC Core внутри Gateway.
 
-Будущие отдельные задачи: MTF orchestrator, incremental state manager, мониторинг источника данных, Strategy Bridge и futures candle types.
+Будущие отдельные задачи: MTF orchestrator, incremental state manager, мониторинг источника данных и futures candle types. Strategy Bridge отдельно спроектирован и реализован.
 
 ## 15. Статус согласования и реализации
 
@@ -289,7 +289,7 @@ V1: только Spot, только зарегистрированные Freqtra
 
 Реализованный Gateway находится в `m81/integrations/freqtrade/data_provider_gateway.py`; unit-тесты находятся в `tests/unit/integrations/freqtrade/test_data_provider_gateway.py`.
 
-Unit-тесты добавлены, но их выполнение в пользовательском WSL-окружении ещё не подтверждено. Интеграционные проверки с настоящим Freqtrade 2026.11 DataProvider остаются отдельным обязательным этапом.
+Пользователь подтвердил прохождение общей серии из 59 M81 unit-тестов в WSL и 4 DataProvider integration smoke-тестов в Docker с Freqtrade 2026.11. Эти integration-тесты используют настоящий класс DataProvider и публичный API, подменяя только нижние функции получения OHLCV. Dry-run с подключённой биржей остаётся отдельным этапом операционной проверки.
 
 Материальное изменение контракта требует обновления русской и английской документации и тестов.
 
