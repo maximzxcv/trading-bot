@@ -172,7 +172,15 @@ class TestM81StrategyBridge(unittest.TestCase):
                 shortened, pair="BTC/GBP", timeframe="15m"
             )
 
-    def test_non_utc_or_naive_dataframe_timestamps_are_rejected(self):
+    def test_timezone_aware_non_utc_timestamps_are_normalized_consistently(self):
+        frame = make_frame()
+        frame["date"] = frame["date"].dt.tz_convert("Etc/GMT+1")
+        result = self.bridge.analyze_dataframe(
+            frame, pair="BTC/GBP", timeframe="15m"
+        )
+        self.assertTrue(result.dataframe.loc[4, "m81_swing_high"])
+
+    def test_naive_dataframe_timestamps_are_rejected(self):
         frame = make_frame()
         frame["date"] = frame["date"].dt.tz_localize(None)
         with self.assertRaises(ValueError):
