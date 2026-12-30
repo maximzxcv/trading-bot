@@ -23,3 +23,6 @@ user_data/strategy_experiments/**/backtest.log
 # Test and experiment logs
 protection-test.log
 user_data/strategy_experiments/**/backtest.log 
+
+# M81 runtime state
+user_data/m81/state/
